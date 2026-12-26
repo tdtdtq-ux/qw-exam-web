@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Contact Us — QWApps</title>
+  <meta name="description" content="Get help with QWApps exam prep apps. Submit a support request, report an issue, or request account data deletion." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">QW</span>
+        <span>QWApps</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/contact/">Support</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <a class="btn btn-outline" href="/">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container support-wrap">
+    <div class="support-head">
+      <span class="badge">QWApps Support Center</span>
+      <h1>Contact Us</h1>
+      <p>
+        Need help with your account, study progress, notifications, subscriptions, or a question in our practice bank?
+        Send us a message below and our team will reply within 1–2 business days.
+      </p>
+    </div>
+
+    <div class="support-grid">
+      <div class="form-card">
+        <div id="contextBanner" class="context-banner" aria-live="polite">
+          <div>
+            <strong>App details</strong>
+            <div>The details below will be included with your request.</div>
+            <div id="contextMeta" class="context-meta"></div>
+          </div>
+        </div>
+
+        <div id="alertSuccess" class="alert-box alert-success" role="status"></div>
+        <div id="alertError" class="alert-box alert-error" role="alert"></div>
+
+        <form id="contactForm" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email Address *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+            />
+            <div class="form-hint">We will send our reply to this address.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Topic *</label>
+            <select id="category" name="category">
+              <option value="general">General Question</option>
+              <option value="account">Account &amp; Sign-In</option>
+              <option value="subscription">Subscription &amp; Billing</option>
+              <option value="bug">Bug / Technical Issue</option>
+              <option value="content">Question / Explanation Feedback</option>
+              <option value="data_deletion">Account &amp; Data Deletion</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject (Optional)</label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              maxlength="160"
+              placeholder="Brief summary of your question"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">How can we help? *</label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              minlength="10"
+              maxlength="4000"
+              placeholder="Please describe what happened or what you need help with (at least 10 characters)..."
+            ></textarea>
+          </div>
+
+          <button id="submitBtn" type="submit" class="btn btn-primary" style="width: 100%;">
+            Send Support Request
+          </button>
+        </form>
+      </div>
+
+      <aside class="support-side">
+        <div class="side-card">
+          <h2>Direct Email</h2>
+          <p>
+            Prefer email? Write to us anytime at
+            <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>.
+          </p>
+          <p style="margin-bottom: 0; font-size: 0.84rem;">
+            Typical response time: 1–2 business days (Mon–Fri).
+          </p>
+        </div>
+
+        <div class="side-card">
+          <h2>Quick Help Topics</h2>
+          <ul>
+            <li><strong>Account Deletion:</strong> Open the app → <em>Profile → Delete Account</em> to delete your account and personal data immediately.</li>
+            <li><strong>Study Reminders:</strong> Toggle reminders in <em>Settings → Notifications</em>, or manage permissions in your device Settings.</li>
+            <li><strong>Restore / Manage Purchases:</strong> Open <em>Settings → Manage Subscription</em> or check your Apple ID / Google Play Subscriptions.</li>
+            <li><strong>Report a Question:</strong> Tap the flag icon directly during any quiz to send us the exact question ID.</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h2>Operator Information</h2>
+          <p style="margin-bottom: 4px;"><strong>Beijing qingwen Technology Co., Ltd. (QWApps)</strong></p>
+          <p style="margin-bottom: 0; font-size: 0.84rem;">
+            Room A912-155, Floor 8, Building A, No. 9 Shangdi 3rd Street, Haidian District, Beijing 100000, China
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Beijing qingwen Technology Co., Ltd. (QWApps). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      // Existing links use query parameters. New apps pass private fields
+      // in a fragment so they stay out of the static server's request logs.
+      var diagnostics = new URLSearchParams(window.location.hash.slice(1));
+      ["user_id", "email", "device_id", "os", "exam", "app_version", "sub", "subject"]
+        .forEach(function (key) {
+          if (diagnostics.has(key)) params.set(key, diagnostics.get(key));
+        });
+      var appMeta = {
+        userId: (params.get("user_id") || "").trim(),
+        appSlug: (params.get("app") || params.get("app_name") || "").trim(),
+        examName: (params.get("exam") || params.get("exam_name") || "").trim(),
+        deviceUuid: (params.get("device_id") || "").trim(),
+        platform: (params.get("os") || "").trim(),
+        appVersion: (params.get("app_version") || "").trim(),
+        subscriptionStatus: (params.get("sub") || params.get("subscription_status") || "").trim(),
+      };
+
+      if (window.history.replaceState) {
+        var route = new URLSearchParams();
+        if (appMeta.appSlug) route.set("app", appMeta.appSlug);
+        if (params.has("category")) route.set("category", params.get("category"));
+        window.history.replaceState(null, "", window.location.pathname + (route.size ? "?" + route : ""));
+      }
+
+      var emailEl = document.getElementById("email");
+      var categoryEl = document.getElementById("category");
+      var subjectEl = document.getElementById("subject");
+      var messageEl = document.getElementById("message");
+      var websiteEl = document.getElementById("website");
+      var formEl = document.getElementById("contactForm");
+      var submitBtn = document.getElementById("submitBtn");
+      var alertSuccess = document.getElementById("alertSuccess");
+      var alertError = document.getElementById("alertError");
+      var contextBanner = document.getElementById("contextBanner");
+      var contextMeta = document.getElementById("contextMeta");
+
+      var prefillEmail = (params.get("email") || "").trim();
+      if (
+        prefillEmail &&
+        prefillEmail.indexOf("@") > 0 &&
+        !prefillEmail.toLowerCase().endsWith("@privaterelay.appleid.com")
+      ) {
+        emailEl.value = prefillEmail;
+      }
+
+      var validCategories = [
+        "general",
+        "account",
+        "subscription",
+        "bug",
+        "content",
+        "data_deletion",
+        "other",
+      ];
+      var prefillCat = (params.get("category") || "").trim().toLowerCase();
+      if (validCategories.indexOf(prefillCat) >= 0) {
+        categoryEl.value = prefillCat;
+      }
+
+      var prefillSubject = (params.get("subject") || "").trim();
+      if (prefillSubject) {
+        subjectEl.value = prefillSubject.slice(0, 160);
+      }
+
+      var pills = [];
+      if (appMeta.appSlug) pills.push("App: " + appMeta.appSlug);
+      if (appMeta.examName) pills.push("Exam: " + appMeta.examName);
+      if (appMeta.platform || appMeta.appVersion) {
+        pills.push(
+          [appMeta.platform, appMeta.appVersion ? "v" + appMeta.appVersion : ""]
+            .filter(Boolean)
+            .join(" ")
+        );
+      }
+      if (appMeta.userId) {
+        pills.push("Account ID: " + appMeta.userId.slice(0, 8) + "…");
+      }
+      if (pills.length > 0) {
+        contextBanner.classList.add("visible");
+        pills.forEach(function (label) {
+          var span = document.createElement("span");
+          span.className = "context-pill";
+          span.textContent = label;
+          contextMeta.appendChild(span);
+        });
+      }
+
+      function resolveApiBase() {
+        var host = window.location.hostname;
+        if (host === "localhost" || host === "127.0.0.1") {
+          return "http://localhost:8080";
+        }
+        return "https://api.qwapps.fyi";
+      }
+
+      function buildFallbackMailto(email, category, subject, message) {
+        var mailSubject = encodeURIComponent(
+          "[QWApps Support] " + (subject || category)
+        );
+        var lines = [
+          message,
+          "",
+          "---",
+          "Reply Email: " + email,
+          appMeta.userId ? "User ID: " + appMeta.userId : "",
+          appMeta.appSlug ? "App: " + appMeta.appSlug : "",
+          appMeta.examName ? "Exam: " + appMeta.examName : "",
+          appMeta.platform ? "Platform: " + appMeta.platform : "",
+          appMeta.appVersion ? "Version: " + appMeta.appVersion : "",
+          appMeta.deviceUuid ? "Device: " + appMeta.deviceUuid : "",
+        ].filter(Boolean);
+        return (
+          "mailto:support@qwapps.fyi?subject=" +
+          mailSubject +
+          "&body=" +
+          encodeURIComponent(lines.join("\n"))
+        );
+      }
+
+      function showError(msg, fallbackHref) {
+        alertSuccess.classList.remove("visible");
+        alertError.innerHTML = "";
+        var p = document.createElement("div");
+        p.textContent = msg;
+        alertError.appendChild(p);
+        if (fallbackHref) {
+          var a = document.createElement("a");
+          a.href = fallbackHref;
+          a.textContent = "Send via your email app instead (support@qwapps.fyi)";
+          a.style.display = "inline-block";
+          a.style.marginTop = "8px";
+          a.style.fontWeight = "600";
+          alertError.appendChild(a);
+        }
+        alertError.classList.add("visible");
+      }
+
+      formEl.addEventListener("submit", function (e) {
+        e.preventDefault();
+        alertError.classList.remove("visible");
+        alertSuccess.classList.remove("visible");
+
+        var email = emailEl.value.trim();
+        var category = categoryEl.value;
+        var subject = subjectEl.value.trim();
+        var message = messageEl.value.trim();
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError("Please enter a valid email address.");
+          emailEl.focus();
+          return;
+        }
+        if (message.length < 10) {
+          showError("Please describe your request in at least 10 characters.");
+          messageEl.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        var apiUrl = resolveApiBase() + "/v1/public/contact";
+        fetch(apiUrl, {
+          method: "POST",
+          redirect: "error",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: email,
+            category: category,
+            subject: subject || null,
+            message: message,
+            userId: appMeta.userId || null,
+            appSlug: appMeta.appSlug || null,
+            examName: appMeta.examName || null,
+            deviceUuid: appMeta.deviceUuid || null,
+            platform: appMeta.platform || "web",
+            appVersion: appMeta.appVersion || null,
+            subscriptionStatus: appMeta.subscriptionStatus || null,
+            website: websiteEl.value || "",
+          }),
+        })
+          .then(function (res) {
+            return res.json().catch(function () {
+              return {};
+            }).then(function (data) {
+              if (!res.ok) {
+                var errMsg =
+                  (data && data.error && data.error.message) ||
+                  "Unable to submit right now. Please try again.";
+                throw new Error(errMsg);
+              }
+              return data;
+            });
+          })
+          .then(function (data) {
+            var ref = (data && data.referenceCode) || "RECEIVED";
+            alertSuccess.textContent =
+              "Support request received (#" + ref + "). Thank you! We will reply to " +
+              email + " within 1–2 business days.";
+            alertSuccess.classList.add("visible");
+            subjectEl.value = "";
+            messageEl.value = "";
+          })
+          .catch(function (err) {
+            var fallback = buildFallbackMailto(email, category, subject, message);
+            showError(
+              (err && err.message) ||
+                "Could not reach our support server right now.",
+              fallback
+            );
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Support Request";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,5 +1,25 @@
-# QWApps Official Website (`qwapps.fyi`)
+# QWApps 官网
 
-Static official website (`/`), Support & Contact Form (`/contact/`), Privacy Policy (`/privacy/`), and Terms of Service (`/terms/`) for **QWApps** — operated by **Beijing qingwen Technology Co., Ltd.**
+这是直接部署在 Cloudflare Pages 的静态站点。首页、客服、隐私和条款分别位于 `/`、`/contact/`、`/privacy/`、`/terms/`。站点不需要 Node 运行时或服务端密钥。
 
-Deployed on **Cloudflare Pages** at `https://qwapps.fyi`. The `/contact/` page submits directly to `POST https://api.qwapps.fyi/v1/public/contact` and includes the app slug and diagnostic fields supplied by the mobile app. New contact links use `?app=<slug>&category=<topic>` with account details in the URL fragment. Legacy query links are still accepted. The page chooses the support endpoint by host, with localhost using port 8080. Links cannot override the destination.
+## 产品目录
+
+展示数据来自 `products.json`。在相邻的移动端仓库维护各产品配置，运行 `npm run products:web` 更新公开清单。官网只使用允许公开的名称、简介、独立声明和已发布平台的商店标识。目录不可用时仍可联系支持。
+
+## 客服
+
+App 通过登录会话请求 `POST /v1/user/me/support-context`，得到有效期 30 分钟、仅可关联一张工单的加密凭据。客服链接使用 `?app=<slug>&category=<topic>` 指定应用和主题。凭据只放在链接片段 `#context=…`，表单加载后清除。不要在链接中放用户 ID、邮箱、设备 ID、登录令牌或密钥。
+
+访客主动勾选关联账号时，表单向 `POST /v1/public/contact` 提交凭据。服务端重新核对会话、用户、应用和考试。未勾选、未登录、旧客户端或凭据过期时，用户可直接发送普通反馈。公开表单填写的邮箱仅作为回复地址，不用于确认账号所有权。
+
+工单写入后，若已配置 Resend，向内部邮箱发送工单编号提示。客服人员在管理后台搜索编号，核验身份后用自己的邮件应用回复。保存工单状态不会自动发送邮件。
+
+## 本地验证及发布
+
+在本仓库运行 `node --test tests/*.test.mjs`（Node 22.12 或更高）。从本目录运行 `python -m http.server 4312 --bind 127.0.0.1` 后访问 `http://127.0.0.1:4312/`，客服表单使用同主机的 8080 端口。联调时使用独立测试数据库和不向外发信的测试发送器，并允许本地站点的 CORS 来源。
+
+运行 `node build.mjs` 生成待发布的 `dist/` 目录。Cloudflare Pages 设构建命令为 `node build.mjs`，输出目录为 `dist`。脚本只复制公开站点文件、`assets/` 下的图片和公开产品的题图。不会复制说明文档、测试或构建脚本。如果已移除旧资源且本地输出仍含旧文件，请核对并清理旧构建目录。
+
+题图放在 `questions/<appSlug>/` 下，对应应用须在 `products.json` 中。后台填写从根目录开始的路径，例如 `/questions/servsafe/unit/figure-v1.webp`，并补充文字说明。路径最多 512 个字符，目录和文件名可使用英文字母、数字、短横线和下划线，图片扩展名须为小写 `png`、`jpg`、`jpeg` 或 `webp`。图片公开可读，请只放获授权、无个人信息的素材。先发布并核对图片，再启用题目。更新题图时使用新的版本文件名，保留历史题目正在引用的图片。
+
+正式站点只向 `https://api.qwapps.fyi` 提交，其他预览域禁用真实提交。上线时先迁移数据库并部署 API，再更新后台、官网及 App。核对 `_headers` 生效、应用目录、法律链接、邮件发件域和客服收件箱，发布前请运营方确认服务时限及隐私披露与实际处理一致。

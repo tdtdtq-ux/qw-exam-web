@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QWApps — Smart Mobile Exam Prep &amp; ServSafe Practice</title>
-  <meta name="description" content="QWApps builds focused mobile exam preparation apps including ServSafe Practice &amp; Exam Prep, featuring realistic practice questions, detailed explanations, timed exam simulations, and readiness analytics." />
+  <title>QWApps | Mobile exam prep and practice tests</title>
+  <meta name="description" content="Prepare for your certification exam with short quizzes, missed-question review and timed practice tests. Try a sample question and contact QWApps support." />
   <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/home.js"></script>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="/">
-        <span class="brand-mark">QW</span>
-        <span>QWApps</span>
-      </a>
-      <nav class="nav-links">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">QW</span>QWApps</a>
+      <nav class="nav-links" aria-label="Main">
         <a href="#apps">Apps</a>
         <a href="#features">Features</a>
         <a href="#faq">FAQ</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
       </nav>
-      <a class="btn btn-primary" href="/contact/">Contact Support</a>
+      <a class="btn btn-primary" href="/contact/">Contact support</a>
     </div>
   </header>
 
@@ -29,49 +27,37 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="badge">Mobile Exam Prep Studio · iOS &amp; Android</span>
-          <h1>Pass your certification exam faster with smarter daily practice.</h1>
-          <p class="lead">
-            QWApps designs focused mobile test-prep applications featuring realistic exam-style questions,
-            clear step-by-step explanations, timed exam simulations, and topic-by-topic readiness tracking.
-          </p>
+          <span class="badge">Mobile exam prep</span>
+          <h1>Make each practice session count.</h1>
+          <p class="lead">Start with a short quiz. See why you missed a question, revisit that topic, and try a timed test when you feel ready.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#apps">Explore ServSafe Prep</a>
-            <a class="btn btn-outline" href="/contact/">Support &amp; Help Center</a>
+            <a class="btn btn-primary" href="#apps">Explore the apps</a>
+            <a class="btn btn-outline" href="/contact/">Get help</a>
           </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <strong>Exam-Style</strong>
-              <span>Topic-organized question banks</span>
-            </div>
-            <div class="stat">
-              <strong>Adaptive</strong>
-              <span>Missed &amp; saved question review</span>
-            </div>
-            <div class="stat">
-              <strong>Synced</strong>
-              <span>Sign in with Apple or Email</span>
-            </div>
-          </div>
+          <p class="hero-note">Start as a guest. Use the same account to continue on another device.</p>
         </div>
 
-        <div class="preview-card" aria-label="Sample ServSafe food safety practice question preview">
+        <div class="preview-card">
           <div class="preview-header">
-            <span>Food Safety Practice · Time &amp; Temperature</span>
-            <span class="pill-green">Readiness 88%</span>
+            <span>Food safety</span>
+            <span class="pill-green">Sample question</span>
           </div>
-          <div class="preview-q">
-            What is the minimum internal cooking temperature for poultry (including whole or ground chicken, turkey, or duck)?
+          <fieldset>
+            <legend class="preview-q">What is the minimum safe internal temperature for chicken or turkey?</legend>
+            <button class="option" type="button" disabled><span>A</span>135°F (57°C)</button>
+            <button class="option" type="button" disabled><span>B</span>145°F (63°C)</button>
+            <button class="option" type="button" disabled><span>C</span>155°F (68°C)</button>
+            <button class="option" type="button" data-correct="true" disabled><span>D</span>165°F (74°C)</button>
+          </fieldset>
+          <div aria-live="polite">
+            <div class="preview-explain" id="answer" hidden>
+              <strong id="result"></strong>
+              <span>Choose D. Poultry should reach 165°F (74°C). Use a food thermometer to check.</span>
+              <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov temperature chart</a>
+            </div>
           </div>
-          <div class="option">A. 145°F (63°C) for 15 seconds</div>
-          <div class="option">B. 155°F (68°C) for 17 seconds</div>
-          <div class="option correct">
-            <span>C. 165°F (74°C) for &lt;1 second (instantaneous)</span>
-            <span>✓</span>
-          </div>
-          <div class="preview-explain">
-            <strong>Explanation:</strong> Poultry and stuffed meats must reach a minimum internal temperature of 165°F (74°C) to destroy pathogens such as <em>Salmonella</em> and <em>Campylobacter</em>.
-          </div>
+          <button class="retry" type="button" id="retry" hidden>Try again</button>
+          <noscript>Answer D. Poultry should reach 165°F (74°C).</noscript>
         </div>
       </div>
     </section>
@@ -79,50 +65,11 @@
     <section id="apps" class="soft">
       <div class="container">
         <div class="section-head">
-          <h2>Featured App: ServSafe Practice &amp; Exam Prep</h2>
-          <p>Practice for ServSafe certification exams on iOS and Android.</p>
+          <h2>Exam prep apps</h2>
+          <p>Each app has its own question bank, study plan and subscription.</p>
         </div>
-
-        <div class="app-showcase">
-          <div>
-            <span class="badge">Food Safety Certification · iOS &amp; Android</span>
-            <h3 style="font-size: 1.55rem; letter-spacing: -0.02em; margin-bottom: 10px;">
-              ServSafe Practice &amp; Exam 2027
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.96rem;">
-              Master every food safety domain — from Time &amp; Temperature Control and Cross-Contamination Prevention to Cleaning &amp; Sanitizing and Food Safety Management Systems — in focused 10-minute daily sessions.
-            </p>
-            <ul class="app-checklist">
-              <li>Daily Quiz &amp; Quick 10/20-Question Drills</li>
-              <li>Full Timed Exam Simulation Mode</li>
-              <li>Detailed Explanations for Every Question</li>
-              <li>Automatic Missed &amp; Saved Question Lists</li>
-              <li>Personalized Exam Date &amp; Daily Study Plan</li>
-              <li>Bilingual Interface (English &amp; 中文)</li>
-            </ul>
-            <div class="hero-actions" style="margin-bottom: 0;">
-              <a class="btn btn-primary" href="https://apps.apple.com/app/id6850832151" target="_blank" rel="noopener noreferrer">View on App Store</a>
-              <a class="btn btn-outline" href="/contact/?app=servsafe">Get App Support</a>
-            </div>
-            <div class="disclaimer-note">
-              <strong>Independence Notice:</strong> ServSafe Practice &amp; Exam Prep is an independent study application created by QWApps (Beijing qingwen Technology Co., Ltd.). It is not affiliated with, endorsed by, or sponsored by the National Restaurant Association or ServSafe®. ServSafe® is a registered trademark of the National Restaurant Association Educational Foundation.
-            </div>
-          </div>
-
-          <div class="card" style="background: var(--bg-soft);">
-            <h3 style="margin-bottom: 12px;">Core Study Domains Covered</h3>
-            <div class="tags" style="margin-top: 0; margin-bottom: 18px;">
-              <span class="tag">Foodborne Illness &amp; Pathogens</span>
-              <span class="tag">Personal Hygiene</span>
-              <span class="tag">Flow of Food &amp; Purchasing</span>
-              <span class="tag">Time &amp; Temperature Control</span>
-              <span class="tag">Cleaning &amp; Sanitizing</span>
-              <span class="tag">Food Safety Management (HACCP)</span>
-            </div>
-            <p style="font-size: 0.88rem;">
-              Need help with your account, have a question suggestion, or want to report a question issue? Contact our team anytime via our <a href="/contact/?app=servsafe">online support form</a>.
-            </p>
-          </div>
+        <div id="catalog" class="app-list">
+          <p>For information about an app or its availability, <a href="/contact/">contact support</a>.</p>
         </div>
       </div>
     </section>
@@ -130,39 +77,24 @@
     <section id="features">
       <div class="container">
         <div class="section-head">
-          <h2>Built for focused, distraction-free exam prep</h2>
-          <p>Every QWApps title combines structured learning science with clean mobile UX so learners can study consistently without burnout.</p>
+          <h2>From a daily goal to a timed test</h2>
+          <p>Practice at your own pace. Some features require a subscription.</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <div class="card-icon">✓</div>
-            <h3>Detailed Explanations</h3>
-            <p>Every practice question includes a clear rationale explaining why the right answer works and why distractors fall short.</p>
+            <span class="step">01</span>
+            <h3>Plan your practice</h3>
+            <p>Choose an exam date, set your daily question goal and turn on optional study reminders.</p>
           </div>
           <div class="card">
-            <div class="card-icon">⏱</div>
-            <h3>Realistic Exam Simulator</h3>
-            <p>Full-length timed mock exams mirror official test pacing, topic weightings, and passing score benchmarks.</p>
+            <span class="step">02</span>
+            <h3>Learn from mistakes</h3>
+            <p>Read the explanation for each answer, bookmark questions and revisit topics where your accuracy is lowest.</p>
           </div>
           <div class="card">
-            <div class="card-icon">📊</div>
-            <h3>Weak-Spot Analytics</h3>
-            <p>Track accuracy by domain, automatically review missed questions, and monitor your readiness progress over time.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">📅</div>
-            <h3>Personalized Study Plans</h3>
-            <p>Set your target exam date, daily goal, and optional reminders to build a steady study streak before test day.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">☁️</div>
-            <h3>Cross-Device Sync</h3>
-            <p>Sign in with Apple or Email to keep your quiz history, bookmarks, streaks, and settings synced across devices.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">🔒</div>
-            <h3>Privacy-First Controls</h3>
-            <p>We minimize data collection, never sell user data, and provide instant in-app account &amp; data deletion.</p>
+            <span class="step">03</span>
+            <h3>Check your pace</h3>
+            <p>Take a timed practice test and review your results by topic to decide what to work on next.</p>
           </div>
         </div>
       </div>
@@ -171,25 +103,24 @@
     <section id="faq" class="soft">
       <div class="container">
         <div class="section-head">
-          <h2>Frequently Asked Questions</h2>
-          <p>Quick answers on accounts, progress sync, notifications, and data controls.</p>
+          <h2>Frequently asked questions</h2>
         </div>
         <div class="faq-grid">
           <div class="faq-item">
-            <h3>How do I sync my study progress across devices?</h3>
-            <p>Open the Profile icon in the top-right corner of the Home screen and sign in with Apple or your email address. You can also view and sign out active devices under Profile → Devices.</p>
+            <h3>How can I keep studying on another device?</h3>
+            <p>Open Profile from the Home screen. If you started as a guest, link your progress to an account before switching devices. Sign in to that account in the same app. Use Profile → Devices to review active sessions.</p>
           </div>
           <div class="faq-item">
-            <h3>How do I delete my account and personal data?</h3>
-            <p>In the app, open Profile → Delete Account to immediately revoke all active sessions and erase your account email, display name, profile photo, push tokens, and linked credentials. You can also submit a deletion request via our <a href="/contact/?category=data_deletion">support form</a>.</p>
+            <h3>How do I delete my account?</h3>
+            <p>Choose Delete Account in Profile, or in Settings if you are a guest. Deleting a shared account affects all QWApps exam apps using it. <a href="/privacy/#deletion">Read about deletion</a> or <a href="/contact/?category=data_deletion">get help with a request</a>.</p>
           </div>
           <div class="faq-item">
-            <h3>How do I manage or cancel a subscription?</h3>
-            <p>App Store and Google Play subscriptions are billed and managed directly by Apple or Google. You can cancel anytime in your Apple ID or Google Play Subscriptions settings at least 24 hours before renewal.</p>
+            <h3>How do I restore or cancel a subscription?</h3>
+            <p>Open Settings → Manage Subscription in your app to restore purchases. Manage renewal through <a href="https://apps.apple.com/account/subscriptions/">Apple</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play</a>. Deleting the app or account does not cancel billing.</p>
           </div>
           <div class="faq-item">
-            <h3>How can I report a question error or send feedback?</h3>
-            <p>You can flag any question directly inside a quiz session using the Report icon, or send us a detailed message anytime on our <a href="/contact/">Contact Support</a> page.</p>
+            <h3>How can I report a question error?</h3>
+            <p>Use the report control in the quiz so the team can identify the question. To request a reply, use <a href="/contact/?category=content">our feedback form</a> and include the question and topic.</p>
           </div>
         </div>
       </div>
@@ -199,30 +130,17 @@
       <div class="container">
         <div class="about-box">
           <div>
-            <h2>About Beijing qingwen Technology Co., Ltd.</h2>
-            <p style="color: var(--text-muted); margin: 14px 0 18px;">
-              <strong>QWApps</strong> is the mobile learning brand operated by <strong>Beijing qingwen Technology Co., Ltd.</strong> (北京青文科技有限公司).
-              We are an independent software studio dedicated to building reliable, high-utility educational and exam preparation applications for learners worldwide on the Apple App Store and Google Play.
-            </p>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">
-              Need help with an account, question feedback, or data deletion inquiry? Use our <a href="/contact/">online support form</a> or email us directly — we typically respond within 1–2 business days.
-            </p>
+            <h2>About QWApps</h2>
+            <p>QWApps is the mobile learning brand of Beijing qingwen Technology Co., Ltd. (北京青文科技有限公司). We develop independent study tools for people preparing for certification exams.</p>
+            <p>For account, billing or content questions, <a href="/contact/">send a support request</a>.</p>
           </div>
           <ul class="contact-list">
             <li>
-              <strong>Legal Entity</strong>
-              <span>Beijing qingwen Technology Co., Ltd.</span>
-            </li>
-            <li>
-              <strong>Support Portal</strong>
-              <a href="/contact/">https://qwapps.fyi/contact/</a>
-            </li>
-            <li>
-              <strong>Support Email</strong>
+              <strong>Support email</strong>
               <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>
             </li>
             <li>
-              <strong>Registered Address</strong>
+              <strong>Registered address</strong>
               <span>Room A912-155, Floor 8, Building A, No. 9 Shangdi 3rd Street, Haidian District, Beijing 100000, China</span>
             </li>
           </ul>

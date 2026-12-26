@@ -3,139 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support &amp; Contact Us — QWApps</title>
-  <meta name="description" content="Get help with QWApps exam prep apps. Submit a support request, report an issue, or request account data deletion." />
+  <meta name="referrer" content="no-referrer" />
+  <title>Contact support | QWApps</title>
+  <meta name="description" content="Get help with a QWApps account, purchase, technical issue or practice question, or ask about data deletion." />
   <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/contact/form.js"></script>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="/">
-        <span class="brand-mark">QW</span>
-        <span>QWApps</span>
-      </a>
-      <nav class="nav-links">
-        <a href="/">Home</a>
-        <a href="/contact/">Support</a>
-        <a href="/privacy/">Privacy Policy</a>
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">QW</span>QWApps</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/#apps">Apps</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
       </nav>
-      <a class="btn btn-outline" href="/">Back to Home</a>
+      <a class="btn btn-outline" href="/">Back to home</a>
     </div>
   </header>
 
   <main class="container support-wrap">
     <div class="support-head">
-      <span class="badge">QWApps Support Center</span>
-      <h1>Contact Us</h1>
-      <p>
-        Need help with your account, study progress, notifications, subscriptions, or a question in our practice bank?
-        Send us a message below and our team will reply within 1–2 business days.
-      </p>
+      <span class="badge">QWApps support</span>
+      <h1>How can we help?</h1>
+      <p>Tell us what happened and where to reply. You can send a request without an account. We usually reply within 1–2 business days.</p>
     </div>
-
     <div class="support-grid">
       <div class="form-card">
-        <div id="contextBanner" class="context-banner" aria-live="polite">
-          <div>
-            <strong>App details</strong>
-            <div>The details below will be included with your request.</div>
-            <div id="contextMeta" class="context-meta"></div>
-          </div>
-        </div>
-
-        <div id="alertSuccess" class="alert-box alert-success" role="status"></div>
-        <div id="alertError" class="alert-box alert-error" role="alert"></div>
-
-        <form id="contactForm" novalidate>
+        <noscript>JavaScript is required for the form. Please email <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a> instead.</noscript>
+        <div id="alertSuccess" class="alert-box alert-success" role="status" tabindex="-1"></div>
+        <div id="alertError" class="alert-box alert-error" role="alert" tabindex="-1"></div>
+        <form id="contactForm" method="post" novalidate>
           <div class="hp-field" aria-hidden="true">
             <label for="website">Website</label>
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
-
           <div class="form-group">
-            <label for="email">Your Email Address *</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="you@example.com"
-            />
-            <div class="form-hint">We will send our reply to this address.</div>
+            <label for="email">Reply email</label>
+            <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="emailHint" />
+            <p id="emailHint" class="form-hint">Use an inbox you can access. This address does not have to match your sign-in email.</p>
           </div>
-
           <div class="form-group">
-            <label for="category">Topic *</label>
-            <select id="category" name="category">
-              <option value="general">General Question</option>
-              <option value="account">Account &amp; Sign-In</option>
-              <option value="subscription">Subscription &amp; Billing</option>
-              <option value="bug">Bug / Technical Issue</option>
-              <option value="content">Question / Explanation Feedback</option>
-              <option value="data_deletion">Account &amp; Data Deletion</option>
-              <option value="other">Other</option>
+            <label for="app">App (optional)</label>
+            <select id="app" name="appSlug">
+              <option value="">Website or app not listed</option>
             </select>
           </div>
-
           <div class="form-group">
-            <label for="subject">Subject (Optional)</label>
-            <input
-              id="subject"
-              name="subject"
-              type="text"
-              maxlength="160"
-              placeholder="Brief summary of your question"
-            />
+            <label for="category">Topic</label>
+            <select id="category" name="category" required>
+              <option value="general">General question</option>
+              <option value="account">Account and sign-in</option>
+              <option value="subscription">Subscription and billing</option>
+              <option value="bug">Technical issue</option>
+              <option value="content">Question or explanation feedback</option>
+              <option value="data_deletion">Account and data deletion</option>
+              <option value="other">Other</option>
+            </select>
+            <p id="deletionHint" class="form-hint" hidden>Sending this form starts a support request. We must verify your identity before deletion. You can also <a href="/privacy/#deletion">delete the account in the app</a>.</p>
           </div>
-
           <div class="form-group">
-            <label for="message">How can we help? *</label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              minlength="10"
-              maxlength="4000"
-              placeholder="Please describe what happened or what you need help with (at least 10 characters)..."
-            ></textarea>
+            <label for="subject">Subject (optional)</label>
+            <input id="subject" name="subject" type="text" maxlength="160" placeholder="A short summary" />
           </div>
-
-          <button id="submitBtn" type="submit" class="btn btn-primary" style="width: 100%;">
-            Send Support Request
-          </button>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required minlength="10" maxlength="4000" aria-describedby="messageHint" placeholder="Describe what you tried and what you expected."></textarea>
+            <p id="messageHint" class="form-hint">10–4,000 characters. Never include your password, verification codes or card details.</p>
+          </div>
+          <div id="contextBanner" class="context-banner" hidden>
+            <input type="checkbox" id="linkAccount" aria-describedby="contextHint" autocomplete="off" />
+            <div>
+              <label for="linkAccount">Link this request to my app account</label>
+              <p id="contextHint">Optional. Share the account ID, selected exam, platform, app version and subscription status with support. This app link is valid for 30 minutes and one request.</p>
+            </div>
+          </div>
+          <p class="form-hint">See how we handle support requests in our <a href="/privacy/">Privacy Policy</a>.</p>
+          <button id="submitBtn" type="submit" class="btn btn-primary" disabled>Send support request</button>
         </form>
       </div>
 
-      <aside class="support-side">
+      <aside class="support-side" aria-label="Other ways to get help">
         <div class="side-card">
-          <h2>Direct Email</h2>
-          <p>
-            Prefer email? Write to us anytime at
-            <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>.
-          </p>
-          <p style="margin-bottom: 0; font-size: 0.84rem;">
-            Typical response time: 1–2 business days (Mon–Fri).
-          </p>
+          <h2>Prefer email?</h2>
+          <p>Contact <a id="supportEmail" href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>. Include the app name and your ticket number if you have one.</p>
         </div>
-
         <div class="side-card">
-          <h2>Quick Help Topics</h2>
-          <ul>
-            <li><strong>Account Deletion:</strong> Open the app → <em>Profile → Delete Account</em> to delete your account and personal data immediately.</li>
-            <li><strong>Study Reminders:</strong> Toggle reminders in <em>Settings → Notifications</em>, or manage permissions in your device Settings.</li>
-            <li><strong>Restore / Manage Purchases:</strong> Open <em>Settings → Manage Subscription</em> or check your Apple ID / Google Play Subscriptions.</li>
-            <li><strong>Report a Question:</strong> Tap the flag icon directly during any quiz to send us the exact question ID.</li>
-          </ul>
+          <h2>Manage purchases</h2>
+          <p>For missing purchases, open Settings → Manage Subscription in the app and choose Restore Purchases.</p>
+          <p>To change renewal, open <a href="https://apps.apple.com/account/subscriptions/">Apple subscriptions</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a> with the purchasing account.</p>
+          <p>For App Store refunds, <a href="https://support.apple.com/118223">contact Apple</a>.</p>
         </div>
-
         <div class="side-card">
-          <h2>Operator Information</h2>
-          <p style="margin-bottom: 4px;"><strong>Beijing qingwen Technology Co., Ltd. (QWApps)</strong></p>
-          <p style="margin-bottom: 0; font-size: 0.84rem;">
-            Room A912-155, Floor 8, Building A, No. 9 Shangdi 3rd Street, Haidian District, Beijing 100000, China
-          </p>
+          <h2>Account and privacy</h2>
+          <p>To delete a registered account, open Profile → Delete Account. Guests can find Delete Account in Settings. <a href="/privacy/#deletion">Review what happens to your data</a>.</p>
+          <p>Deleting your app or account does not stop store billing.</p>
+        </div>
+        <div class="side-card">
+          <h2>Operator</h2>
+          <p><strong>Beijing qingwen Technology Co., Ltd. (QWApps)</strong></p>
+          <p>Room A912-155, Floor 8, Building A, No. 9 Shangdi 3rd Street, Haidian District, Beijing 100000, China</p>
         </div>
       </aside>
     </div>
@@ -152,227 +120,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      // Existing links use query parameters. New apps pass private fields
-      // in a fragment so they stay out of the static server's request logs.
-      var diagnostics = new URLSearchParams(window.location.hash.slice(1));
-      ["user_id", "email", "device_id", "os", "exam", "app_version", "sub", "subject"]
-        .forEach(function (key) {
-          if (diagnostics.has(key)) params.set(key, diagnostics.get(key));
-        });
-      var appMeta = {
-        userId: (params.get("user_id") || "").trim(),
-        appSlug: (params.get("app") || params.get("app_name") || "").trim(),
-        examName: (params.get("exam") || params.get("exam_name") || "").trim(),
-        deviceUuid: (params.get("device_id") || "").trim(),
-        platform: (params.get("os") || "").trim(),
-        appVersion: (params.get("app_version") || "").trim(),
-        subscriptionStatus: (params.get("sub") || params.get("subscription_status") || "").trim(),
-      };
-
-      if (window.history.replaceState) {
-        var route = new URLSearchParams();
-        if (appMeta.appSlug) route.set("app", appMeta.appSlug);
-        if (params.has("category")) route.set("category", params.get("category"));
-        window.history.replaceState(null, "", window.location.pathname + (route.size ? "?" + route : ""));
-      }
-
-      var emailEl = document.getElementById("email");
-      var categoryEl = document.getElementById("category");
-      var subjectEl = document.getElementById("subject");
-      var messageEl = document.getElementById("message");
-      var websiteEl = document.getElementById("website");
-      var formEl = document.getElementById("contactForm");
-      var submitBtn = document.getElementById("submitBtn");
-      var alertSuccess = document.getElementById("alertSuccess");
-      var alertError = document.getElementById("alertError");
-      var contextBanner = document.getElementById("contextBanner");
-      var contextMeta = document.getElementById("contextMeta");
-
-      var prefillEmail = (params.get("email") || "").trim();
-      if (
-        prefillEmail &&
-        prefillEmail.indexOf("@") > 0 &&
-        !prefillEmail.toLowerCase().endsWith("@privaterelay.appleid.com")
-      ) {
-        emailEl.value = prefillEmail;
-      }
-
-      var validCategories = [
-        "general",
-        "account",
-        "subscription",
-        "bug",
-        "content",
-        "data_deletion",
-        "other",
-      ];
-      var prefillCat = (params.get("category") || "").trim().toLowerCase();
-      if (validCategories.indexOf(prefillCat) >= 0) {
-        categoryEl.value = prefillCat;
-      }
-
-      var prefillSubject = (params.get("subject") || "").trim();
-      if (prefillSubject) {
-        subjectEl.value = prefillSubject.slice(0, 160);
-      }
-
-      var pills = [];
-      if (appMeta.appSlug) pills.push("App: " + appMeta.appSlug);
-      if (appMeta.examName) pills.push("Exam: " + appMeta.examName);
-      if (appMeta.platform || appMeta.appVersion) {
-        pills.push(
-          [appMeta.platform, appMeta.appVersion ? "v" + appMeta.appVersion : ""]
-            .filter(Boolean)
-            .join(" ")
-        );
-      }
-      if (appMeta.userId) {
-        pills.push("Account ID: " + appMeta.userId.slice(0, 8) + "…");
-      }
-      if (pills.length > 0) {
-        contextBanner.classList.add("visible");
-        pills.forEach(function (label) {
-          var span = document.createElement("span");
-          span.className = "context-pill";
-          span.textContent = label;
-          contextMeta.appendChild(span);
-        });
-      }
-
-      function resolveApiBase() {
-        var host = window.location.hostname;
-        if (host === "localhost" || host === "127.0.0.1") {
-          return "http://localhost:8080";
-        }
-        return "https://api.qwapps.fyi";
-      }
-
-      function buildFallbackMailto(email, category, subject, message) {
-        var mailSubject = encodeURIComponent(
-          "[QWApps Support] " + (subject || category)
-        );
-        var lines = [
-          message,
-          "",
-          "---",
-          "Reply Email: " + email,
-          appMeta.userId ? "User ID: " + appMeta.userId : "",
-          appMeta.appSlug ? "App: " + appMeta.appSlug : "",
-          appMeta.examName ? "Exam: " + appMeta.examName : "",
-          appMeta.platform ? "Platform: " + appMeta.platform : "",
-          appMeta.appVersion ? "Version: " + appMeta.appVersion : "",
-          appMeta.deviceUuid ? "Device: " + appMeta.deviceUuid : "",
-        ].filter(Boolean);
-        return (
-          "mailto:support@qwapps.fyi?subject=" +
-          mailSubject +
-          "&body=" +
-          encodeURIComponent(lines.join("\n"))
-        );
-      }
-
-      function showError(msg, fallbackHref) {
-        alertSuccess.classList.remove("visible");
-        alertError.innerHTML = "";
-        var p = document.createElement("div");
-        p.textContent = msg;
-        alertError.appendChild(p);
-        if (fallbackHref) {
-          var a = document.createElement("a");
-          a.href = fallbackHref;
-          a.textContent = "Send via your email app instead (support@qwapps.fyi)";
-          a.style.display = "inline-block";
-          a.style.marginTop = "8px";
-          a.style.fontWeight = "600";
-          alertError.appendChild(a);
-        }
-        alertError.classList.add("visible");
-      }
-
-      formEl.addEventListener("submit", function (e) {
-        e.preventDefault();
-        alertError.classList.remove("visible");
-        alertSuccess.classList.remove("visible");
-
-        var email = emailEl.value.trim();
-        var category = categoryEl.value;
-        var subject = subjectEl.value.trim();
-        var message = messageEl.value.trim();
-
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          showError("Please enter a valid email address.");
-          emailEl.focus();
-          return;
-        }
-        if (message.length < 10) {
-          showError("Please describe your request in at least 10 characters.");
-          messageEl.focus();
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-
-        var apiUrl = resolveApiBase() + "/v1/public/contact";
-        fetch(apiUrl, {
-          method: "POST",
-          redirect: "error",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: email,
-            category: category,
-            subject: subject || null,
-            message: message,
-            userId: appMeta.userId || null,
-            appSlug: appMeta.appSlug || null,
-            examName: appMeta.examName || null,
-            deviceUuid: appMeta.deviceUuid || null,
-            platform: appMeta.platform || "web",
-            appVersion: appMeta.appVersion || null,
-            subscriptionStatus: appMeta.subscriptionStatus || null,
-            website: websiteEl.value || "",
-          }),
-        })
-          .then(function (res) {
-            return res.json().catch(function () {
-              return {};
-            }).then(function (data) {
-              if (!res.ok) {
-                var errMsg =
-                  (data && data.error && data.error.message) ||
-                  "Unable to submit right now. Please try again.";
-                throw new Error(errMsg);
-              }
-              return data;
-            });
-          })
-          .then(function (data) {
-            var ref = (data && data.referenceCode) || "RECEIVED";
-            alertSuccess.textContent =
-              "Support request received (#" + ref + "). Thank you! We will reply to " +
-              email + " within 1–2 business days.";
-            alertSuccess.classList.add("visible");
-            subjectEl.value = "";
-            messageEl.value = "";
-          })
-          .catch(function (err) {
-            var fallback = buildFallbackMailto(email, category, subject, message);
-            showError(
-              (err && err.message) ||
-                "Could not reach our support server right now.",
-              fallback
-            );
-          })
-          .finally(function () {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Send Support Request";
-          });
-      });
-    })();
-  </script>
 </body>
 </html>

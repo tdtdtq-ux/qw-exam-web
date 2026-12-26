@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "appSlug": "servsafe",
+      "displayName": "ServSafe Prep",
+      "summary": "Prepare for ServSafe certification with short quizzes, timed practice tests, and review by topic.",
+      "disclaimer": "ServSafe® is a registered trademark of the National Restaurant Association Educational Foundation. This independent study app is not affiliated with or endorsed by the trademark owner.",
+      "iosAppStoreId": null,
+      "androidPackage": null
+    }
+  ]
+}

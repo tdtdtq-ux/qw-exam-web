@@ -8,6 +8,8 @@ const category = byId("category");
 const subject = byId("subject");
 const message = byId("message");
 const linkAccount = byId("linkAccount");
+const refundChoice = byId("refundChoice");
+const refundConsent = byId("refundConsent");
 const submit = byId("submitBtn");
 const error = byId("alertError");
 const success = byId("alertSuccess");
@@ -57,6 +59,9 @@ function refreshOptions() {
   const canLink = Boolean(context && app.value === requestedApp);
   byId("contextBanner").hidden = !canLink;
   if (!canLink) linkAccount.checked = false;
+  refundChoice.hidden = !canLink || !linkAccount.checked || category.value !== "subscription" ||
+    !/iPhone|iPad|iPod/.test(window.navigator?.userAgent || "");
+  if (refundChoice.hidden) refundConsent.value = "";
 }
 
 linkAccount.checked = false;
@@ -67,6 +72,7 @@ if (requestedApp) {
 refreshOptions();
 category.addEventListener("change", refreshOptions);
 app.addEventListener("change", refreshOptions);
+linkAccount.addEventListener("change", refreshOptions);
 loadProducts().then(products => {
   for (const product of products) {
     const option = [...app.options].find(item => item.value === product.appSlug);
@@ -95,6 +101,10 @@ form.addEventListener("submit", async event => {
   };
   if (context && linkAccount.checked && payload.appSlug === requestedApp) {
     payload.context = context;
+    if (!refundChoice.hidden && category.value === "subscription" &&
+        ["allow", "withdraw"].includes(refundConsent.value)) {
+      payload.appleRefundConsent = refundConsent.value === "allow";
+    }
   }
   if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
     showError("Please enter a valid reply email.", email);
@@ -108,7 +118,7 @@ form.addEventListener("submit", async event => {
   submit.disabled = true;
   submit.textContent = "Sending…";
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), 25000);
   try {
     const response = await fetch(endpoint, {
       method: "POST",
@@ -145,6 +155,11 @@ form.addEventListener("submit", async event => {
     form.reset();
     form.hidden = true;
     success.textContent = "Request #" + data.referenceCode + " received. Keep this number for follow-up. We’ll reply to " + payload.email + ".";
+    if ("appleRefundConsent" in payload) {
+      success.textContent += data.refundChoiceSaved === true
+        ? (payload.appleRefundConsent ? " Sharing for Apple refund reviews is on." : " Sharing for Apple refund reviews is off.")
+        : " We could not confirm your refund data choice. Please contact support before relying on the change.";
+    }
     success.classList.add("visible");
     success.focus();
   } catch {

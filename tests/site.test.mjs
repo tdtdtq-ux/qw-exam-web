@@ -180,6 +180,29 @@ test("only explicit consent forwards the opaque handoff and duplicate clicks sen
   assert.match(ids.alertSuccess.textContent, /ABCD0123EFEF/);
 });
 
+test("Apple data sharing is separate from contact permission and only sent by explicit choice", async t => {
+  const { ids, requests, send } = await openForm(t, linked, () =>
+    Response.json({ referenceCode: "ABCD0123EFEF", refundChoiceSaved: true }, { status: 201 }));
+  window.navigator = { userAgent: "iPhone" };
+  populate(ids);
+  assert.equal(ids.refundChoice.hidden, true);
+  ids.linkAccount.checked = true;
+  ids.linkAccount.events.change();
+  assert.equal(ids.refundChoice.hidden, false);
+  assert.equal(ids.refundConsent.value, "");
+  ids.refundConsent.value = "allow";
+  ids.category.value = "general";
+  ids.category.events.change();
+  assert.equal(ids.refundConsent.value, "");
+  assert.equal(ids.refundChoice.hidden, true);
+  ids.category.value = "subscription";
+  ids.category.events.change();
+  ids.refundConsent.value = "withdraw";
+  await send();
+  assert.equal(requests[0].data.appleRefundConsent, false);
+  assert.match(ids.alertSuccess.textContent, /reviews is off/);
+});
+
 test("a new app selection drops consent and cannot reuse a different app’s handoff", async t => {
   const { ids, requests, send } = await openForm(t, linked);
   assert.equal(ids.app.options.find(o => o.value === "app-b").textContent, "Practice B");
@@ -328,7 +351,9 @@ test("App Store refund support explains who decides and preserves product-specif
   assert.ok(publicFiles().includes("refunds/help.js"));
   const policy = read("refunds/index.html");
   assert.match(policy, /Apple decides whether to approve/);
-  assert.match(policy, /Sharing is optional/);
+  assert.match(policy, /optionally allow/);
+  assert.match(policy, /Contact Us/);
+  assert.doesNotMatch(policy, /Pass Guarantee &amp; refunds in the app/);
   assert.match(policy, /https:\/\/reportaproblem\.apple\.com/);
   assert.match(policy, /category=subscription/);
   for (const app of existingApps) {

@@ -80,6 +80,15 @@
               <p id="contextHint">Optional. Share the account ID, selected exam, platform, app version and subscription status with support. This app link is valid for 30 minutes and one request.</p>
             </div>
           </div>
+          <div id="refundChoice" class="form-group" hidden>
+            <label for="refundConsent">Apple refund reviews (optional)</label>
+            <select id="refundConsent" autocomplete="off" aria-describedby="refundHint">
+              <option value="">Leave my choice unchanged</option>
+              <option value="allow">Allow sharing with Apple</option>
+              <option value="withdraw">Withdraw my permission</option>
+            </select>
+            <p class="form-hint" id="refundHint">QWApps and Adapty can share purchase and delivery information, including trial history, with Apple to support a full refund. This choice applies to future refund reviews for this app account until withdrawn. You can request a refund without sharing.</p>
+          </div>
           <p class="form-hint">See how we handle support requests in our <a href="/privacy/">Privacy Policy</a>.</p>
           <button id="submitBtn" type="submit" class="btn btn-primary" disabled>Send support request</button>
         </form>

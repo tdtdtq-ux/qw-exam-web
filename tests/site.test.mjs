@@ -56,7 +56,7 @@ test("only explicitly released store IDs yield store links", () => {
   ]);
   assert.deepEqual(productLinks({ ...preview, iosAppStoreId: "123?debug=test", androidPackage: "bad/link" }), productLinks(preview));
   for (const app of existingApps) {
-    assert.deepEqual(Object.keys(app).filter(k => !["appSlug", "displayName", "summary", "disclaimer", "iosAppStoreId", "androidPackage"].includes(k)), []);
+    assert.deepEqual(Object.keys(app).filter(k => !["appSlug", "displayName", "summary", "disclaimer", "sample", "iosAppStoreId", "androidPackage"].includes(k)), []);
   }
   assert.doesNotMatch(homepage, /apps\.apple\.com\/app\/id|play\.google\.com\/store\/apps\/details|\/contact\/\?app=/);
 });
@@ -225,36 +225,53 @@ test("non-production previews cannot send to production", async t => {
   assert.equal(requests.length, 0);
 });
 
-test("the sample quiz gives feedback, resets and sends no study data", async t => {
-  const oldDocument = globalThis.document;
-  const fetch = globalThis.fetch;
+test("each product preview has independent answers, feedback and support links", async t => {
+  const previous = { document: globalThis.document, window: globalThis.window, fetch: globalThis.fetch };
   t.after(() => {
-    globalThis.document = oldDocument;
-    globalThis.fetch = fetch;
+    for (const [name, value] of Object.entries(previous)) {
+      if (value === undefined) delete globalThis[name];
+      else globalThis[name] = value;
+    }
   });
-  const choices = Array.from(homepage.matchAll(/<button class="option"([^>]*)>/g), ([, attrs]) => {
-    const choice = new Element();
-    choice.dataset = attrs.includes('data-correct="true"') ? { correct: "true" } : {};
-    return choice;
-  });
-  assert.equal(choices.length, 4);
-  const elements = { answer: new Element(), result: new Element(), retry: new Element() };
-  elements.answer.hidden = true;
+  class PreviewNode extends Element {
+    children = [];
+    append(...nodes) { this.children.push(...nodes); }
+    replaceChildren(...nodes) { this.children = nodes; }
+    querySelector(tag) { return this.children.find(child => child.tag === tag); }
+  }
+  const nodes = Object.fromEntries(Array.from(homepage.matchAll(/\bid="([^"]+)"/g), ([, id]) => [id, new PreviewNode()]));
   const requests = [];
+  globalThis.window = { location: { search: "?app=faa-107" } };
   globalThis.document = {
-    getElementById: id => elements[id],
-    querySelectorAll: selector => selector === ".preview-card .option" ? choices : [],
+    createElement: tag => Object.assign(new PreviewNode(), { tag }),
+    getElementById: id => nodes[id],
   };
-  globalThis.fetch = async target => { requests.push(target); return Response.json({ apps: [] }); };
+  globalThis.fetch = async target => { requests.push(target); return Response.json({ apps: existingApps }); };
   await import("../home.js");
-  choices[0].events.click();
-  assert.ok(choices[0].classList.has("incorrect"));
-  assert.ok(choices[3].classList.has("correct"));
-  assert.equal(elements.answer.hidden, false);
-  elements.retry.events.click();
-  assert.ok(choices.every(choice => choice.classList.size === 0));
-  assert.equal(elements.answer.hidden, true);
-  choices[3].events.click();
-  assert.equal(elements.result.textContent, "Correct.");
+  await new Promise(resolve => setImmediate(resolve));
+  const picker = nodes["sample-app"];
+  assert.equal(picker.value, "faa-107");
+  assert.equal(nodes.catalog.children.length, existingApps.length);
+  for (const app of existingApps.filter(item => item.sample)) {
+    picker.value = app.appSlug;
+    picker.events.change();
+    assert.equal(nodes.answer.hidden, true);
+    const [legend,...choices] = nodes["sample-choices"].children;
+    assert.equal(legend.textContent, app.sample.prompt);
+    assert.equal(choices.length, app.sample.choices.length);
+    assert.equal(nodes["sample-source"].href, app.sample.url);
+    const wrong = choices[(app.sample.correct + 1) % choices.length];
+    wrong.events.click();
+    assert.ok(wrong.classList.has("incorrect"));
+    assert.ok(choices[app.sample.correct].classList.has("correct"));
+    assert.equal(nodes.answer.hidden, false);
+    nodes.retry.onclick();
+    assert.equal(nodes.answer.hidden, true);
+    const fresh = nodes["sample-choices"].children.slice(1);
+    assert.ok(fresh[0].focused);
+    fresh[app.sample.correct].events.click();
+    assert.equal(nodes.result.textContent, "Correct.");
+    assert.equal(productLinks(app).at(-1)[1],"/contact/?app=" + app.appSlug);
+  }
   assert.deepEqual(requests, ["/products.json"]);
 });

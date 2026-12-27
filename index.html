@@ -37,27 +37,20 @@
           <p class="hero-note">Start as a guest. Use the same account to continue on another device.</p>
         </div>
 
-        <div class="preview-card">
+        <div class="preview-card" id="preview" hidden>
           <div class="preview-header">
-            <span>Food safety</span>
+            <select id="sample-app" aria-label="Choose a practice exam"></select>
             <span class="pill-green">Sample question</span>
           </div>
-          <fieldset>
-            <legend class="preview-q">What is the minimum safe internal temperature for chicken or turkey?</legend>
-            <button class="option" type="button" disabled><span>A</span>135°F (57°C)</button>
-            <button class="option" type="button" disabled><span>B</span>145°F (63°C)</button>
-            <button class="option" type="button" disabled><span>C</span>155°F (68°C)</button>
-            <button class="option" type="button" data-correct="true" disabled><span>D</span>165°F (74°C)</button>
-          </fieldset>
+          <fieldset id="sample-choices"></fieldset>
           <div aria-live="polite">
             <div class="preview-explain" id="answer" hidden>
               <strong id="result"></strong>
-              <span>Choose D. Poultry should reach 165°F (74°C). Use a food thermometer to check.</span>
-              <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov temperature chart</a>
+              <span id="explanation"></span>
+              <a id="sample-source"></a>
             </div>
           </div>
           <button class="retry" type="button" id="retry" hidden>Try again</button>
-          <noscript>Answer D. Poultry should reach 165°F (74°C).</noscript>
         </div>
       </div>
     </section>

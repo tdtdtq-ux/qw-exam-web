@@ -238,7 +238,21 @@ header {
   box-shadow: var(--shadow);
 }
 
+.preview-header select {
+  max-width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+}
+
 .preview-header {
+  gap: 8px;
+  flex-wrap: wrap;
   display: flex;
   justify-content: space-between;
   align-items: center;

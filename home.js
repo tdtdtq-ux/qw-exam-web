@@ -24,37 +24,58 @@ function productCard(app) {
   return article;
 }
 
+// One selector and a fresh set of choices per example. No answer leaves
+// the page. Only apps with an explicit public sample appear here.
+function showSamples(apps) {
+  const examples = apps.filter(app => app.sample && Array.isArray(app.sample.choices));
+  if (!examples.length) return;
+  const selector = document.getElementById("sample-app");
+  const fieldset = document.getElementById("sample-choices");
+  const answer = document.getElementById("answer");
+  const result = document.getElementById("result");
+  const retry = document.getElementById("retry");
+  const source = document.getElementById("sample-source");
+  for (const app of examples) {
+    const option = element("option", app.displayName);
+    option.value = app.appSlug;
+    selector.append(option);
+  }
+  const initial = new URLSearchParams(window.location.search).get("app");
+  selector.value = examples.find(app => app.appSlug === initial)?.appSlug ?? examples[0].appSlug;
+  function render() {
+    const { sample } = examples.find(app => app.appSlug === selector.value);
+    answer.hidden = retry.hidden = true;
+    result.textContent = "";
+    source.hidden = !sample.url.startsWith("https://");
+    if (!source.hidden) source.href = sample.url;
+    source.textContent = sample.reference;
+    document.getElementById("explanation").textContent = sample.explanation;
+    const choices = sample.choices.map((label, index) => {
+      const button = element("button", "", "option");
+      button.type = "button";
+      button.append(element("span", String.fromCharCode(65 + index)), label);
+      button.addEventListener("click", () => {
+        if (!answer.hidden) return;
+        for (const choice of choices) choice.setAttribute("aria-disabled", "true");
+        choices[sample.correct].classList.add("correct");
+        if (index !== sample.correct) button.classList.add("incorrect");
+        result.textContent = index === sample.correct ? "Correct." : "Review the answer.";
+        answer.hidden = retry.hidden = false;
+      });
+      return button;
+    });
+    fieldset.replaceChildren(element("legend", sample.prompt, "preview-q"), ...choices);
+    retry.onclick = () => {
+      render();
+      fieldset.querySelector("button").focus();
+    };
+  }
+  selector.addEventListener("change", render);
+  render();
+  document.getElementById("preview").hidden = false;
+}
+
 loadProducts().then(apps => {
   if (apps.length) document.getElementById("catalog").replaceChildren(...apps.map(productCard));
-});
-
-// This sample stays on the device and does not create an account or save a score.
-const choices = document.querySelectorAll(".preview-card .option");
-const answer = document.getElementById("answer");
-const result = document.getElementById("result");
-const reset = document.getElementById("retry");
-choices.forEach(choice => {
-  choice.disabled = false;
-  choice.addEventListener("click", () => {
-    if (!answer.hidden) return;
-    for (const option of choices) {
-      option.setAttribute("aria-disabled", "true");
-      if (option.dataset.correct) option.classList.add("correct");
-    }
-    const correct = Boolean(choice.dataset.correct);
-    if (!correct) choice.classList.add("incorrect");
-    result.textContent = correct ? "Correct." : "Check the temperature again.";
-    answer.hidden = false;
-    reset.hidden = false;
-  });
-});
-reset.addEventListener("click", () => {
-  for (const choice of choices) {
-    choice.removeAttribute("aria-disabled");
-    choice.classList.remove("correct", "incorrect");
-  }
-  result.textContent = "";
-  answer.hidden = true;
-  reset.hidden = true;
-  choices[0].focus();
+  showSamples(apps);
 });

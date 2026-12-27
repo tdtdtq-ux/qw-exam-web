@@ -4,7 +4,40 @@
       "appSlug": "servsafe",
       "displayName": "ServSafe Prep",
       "summary": "Prepare for ServSafe certification with short quizzes, timed practice tests, and review by topic.",
+      "sample": {
+        "prompt": "What is the minimum safe internal temperature for chicken or turkey?",
+        "choices": [
+          "135°F (57°C)",
+          "145°F (63°C)",
+          "155°F (68°C)",
+          "165°F (74°C)"
+        ],
+        "correct": 3,
+        "explanation": "Poultry should reach 165°F (74°C). Use a food thermometer to check.",
+        "reference": "FoodSafety.gov temperature chart",
+        "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+      },
       "disclaimer": "ServSafe® is a registered trademark of the National Restaurant Association Educational Foundation. This independent study app is not affiliated with or endorsed by the trademark owner.",
+      "iosAppStoreId": null,
+      "androidPackage": null
+    },
+    {
+      "appSlug": "faa-107",
+      "displayName": "FAA Part 107 Prep",
+      "summary": "Prepare for the FAA Part 107 remote pilot knowledge test with practice questions and chart review.",
+      "sample": {
+        "prompt": "An airplane is on final approach to Runway 27. Which direction is it flying?",
+        "choices": [
+          "East, about 090°",
+          "West, about 270°",
+          "South, about 180°"
+        ],
+        "correct": 1,
+        "explanation": "Runway numbers approximate the magnetic approach direction in tens of degrees. Runway 27 is generally westbound.",
+        "reference": "FAA Aeronautical Information Manual, 2-3-3",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_3.html"
+      },
+      "disclaimer": "Independent study app. Not affiliated with or endorsed by the Federal Aviation Administration.",
       "iosAppStoreId": null,
       "androidPackage": null
     }

@@ -17,21 +17,28 @@ const success = byId("alertSuccess");
 // Consume only routing hints and a short-lived app handoff. In particular,
 // legacy URLs cannot set a reply email, account, device, subscription or API.
 const url = new URL(window.location.href);
-const fragment = new URLSearchParams(url.hash.slice(1));
 const slug = url.searchParams.get("app") || url.searchParams.get("app_name");
 const requestedApp = isAppSlug(slug) ? slug : "";
 const topic = url.searchParams.get("category");
-let context = requestedApp && fragment.get("context");
-subject.value = (fragment.get("subject") || url.searchParams.get("subject") || "")
-  .replace(/[\r\n\0]+/g, " ").slice(0, 160);
-if ([...category.options].some(option => option.value === topic)) category.value = topic;
-const clean = new URL(url.pathname, url.origin);
-if (requestedApp) clean.searchParams.set("app", requestedApp);
-if (topic && category.value === topic) clean.searchParams.set("category", topic);
-window.history.replaceState(null, "", clean.pathname + clean.search);
-url.search = "";
-url.hash = "";
-fragment.delete("context");
+let context;
+let generation = 0;
+
+function consumeLink(link) {
+  const fragment = new URLSearchParams(link.hash.slice(1));
+  context = requestedApp && fragment.get("context");
+  subject.value = (fragment.get("subject") || link.searchParams.get("subject") || "")
+    .replace(/[\r\n\0]+/g, " ").slice(0, 160);
+  app.value = requestedApp;
+  category.value = [...category.options].some(option => option.value === topic) ? topic : "general";
+  linkAccount.checked = false;
+  refundConsent.value = "";
+  refreshOptions();
+
+  const clean = new URL(link.pathname, link.origin);
+  if (requestedApp) clean.searchParams.set("app", requestedApp);
+  if (topic && category.value === topic) clean.searchParams.set("category", topic);
+  window.history.replaceState(null, "", clean.pathname + clean.search);
+}
 
 function supportEndpoint() {
   if (url.origin === "https://qwapps.fyi" || url.origin === "https://www.qwapps.fyi") {
@@ -64,12 +71,28 @@ function refreshOptions() {
   if (refundChoice.hidden) refundConsent.value = "";
 }
 
-linkAccount.checked = false;
-if (requestedApp) {
-  app.add(new Option("App from your link", requestedApp));
-  app.value = requestedApp;
-}
-refreshOptions();
+if (requestedApp) app.add(new Option("App from your link", requestedApp));
+consumeLink(url);
+url.search = "";
+url.hash = "";
+
+// A second handoff in this tab can change only the fragment. Never reuse
+// the first account's draft, permissions, or outstanding response.
+window.addEventListener("hashchange", () => {
+  generation++;
+  form.reset();
+  email.value = message.value = "";
+  for (const field of [email, app, message]) field.removeAttribute("aria-invalid");
+  for (const banner of [success, error]) {
+    banner.textContent = "";
+    banner.classList.remove("visible");
+  }
+  form.hidden = false;
+  submit.disabled = !endpoint;
+  submit.textContent = "Send support request";
+  consumeLink(new URL(window.location.href));
+  if (!endpoint) showError("This preview cannot send requests. Please email support@qwapps.fyi.");
+});
 category.addEventListener("change", refreshOptions);
 app.addEventListener("change", refreshOptions);
 linkAccount.addEventListener("change", refreshOptions);
@@ -91,6 +114,7 @@ form.addEventListener("submit", async event => {
   error.classList.remove("visible");
   for (const field of [email, app, message]) field.removeAttribute("aria-invalid");
 
+  const submittedGeneration = generation;
   const payload = {
     email: email.value.trim(),
     category: category.value,
@@ -130,6 +154,7 @@ form.addEventListener("submit", async event => {
       body: JSON.stringify(payload),
     });
     const data = await response.json().catch(() => null);
+    if (submittedGeneration !== generation) return;
     if (!response.ok) {
       const code = data?.error?.code;
       if (code === "SUPPORT_CONTEXT_INVALID" || code === "SUPPORT_CONTEXT_USED") {
@@ -163,10 +188,13 @@ form.addEventListener("submit", async event => {
     success.classList.add("visible");
     success.focus();
   } catch {
+    if (submittedGeneration !== generation) return;
     showError("We could not confirm your request. Please try again or email support@qwapps.fyi.");
   } finally {
     clearTimeout(timeout);
-    submit.disabled = false;
-    submit.textContent = "Send support request";
+    if (submittedGeneration === generation) {
+      submit.disabled = false;
+      submit.textContent = "Send support request";
+    }
   }
 });

@@ -136,7 +136,15 @@ async function openForm(t, href, respond) {
   let scrubbed;
   globalThis.Option = class { constructor(name, value) { this.textContent = name; this.value = value; } };
   globalThis.document = { getElementById(id) { assert.ok(elements.has(id), id); return elements.get(id); } };
-  globalThis.window = { location: new URL(href), history: { replaceState(_, __, path) { scrubbed = path; } } };
+  const listeners = {};
+  globalThis.window = {
+    location: new URL(href),
+    addEventListener(name, handler) { listeners[name] = handler; },
+    history: { replaceState(_, __, path) {
+      scrubbed = path;
+      window.location = new URL(path, window.location);
+    } },
+  };
   globalThis.fetch = async (url, options) => {
     if (url === "/products.json") {
       return Response.json({ apps: [{ appSlug: "app-a", displayName: "Practice A" }, { appSlug: "app-b", displayName: "Practice B" }] });
@@ -147,7 +155,8 @@ async function openForm(t, href, respond) {
   await import("../contact/form.js?test=" + ++caseId);
   await new Promise(resolve => setImmediate(resolve));
   const send = () => ids.contactForm.events.submit({ preventDefault() {} });
-  return { ids, requests, scrubbed, send };
+  const navigate = hash => { window.location.hash = hash; listeners.hashchange(); };
+  return { ids, requests, scrubbed, send, navigate };
 }
 
 const linked = "https://qwapps.fyi/contact/?app=app-a&category=subscription&api_base=https://invalid.example&user_id=fake&email=forged@example.com#context=proof&subject=Test%20subscription";
@@ -201,6 +210,35 @@ test("Apple data sharing is separate from contact permission and only sent by ex
   await send();
   assert.equal(requests[0].data.appleRefundConsent, false);
   assert.match(ids.alertSuccess.textContent, /reviews is off/);
+});
+
+test("a second handoff clears the first buyer and ignores a late response", async t => {
+  let finish;
+  const { ids, send, requests, navigate } = await openForm(t, linked, n =>
+    n === 1 ? new Promise(resolve => { finish = resolve; }) : Response.json({ referenceCode: "ABCDE123" }, { status: 201 }));
+  window.navigator = { userAgent: "iPhone" };
+  populate(ids);
+  ids.linkAccount.checked = true;
+  ids.linkAccount.events.change();
+  ids.refundConsent.value = "allow";
+  const pending = send();
+  navigate("#context=fresh&subject=Second");
+  assert.equal(window.location.hash, "");
+  assert.equal(ids.email.value, "");
+  assert.equal(ids.message.value, "");
+  assert.equal(ids.subject.value, "Second");
+  assert.equal(ids.linkAccount.checked, false);
+  assert.equal(ids.refundConsent.value, "");
+  assert.ok(ids.refundChoice.hidden);
+  finish(Response.json({ referenceCode: "ABCD1234" }, { status: 201 }));
+  await pending;
+  assert.equal(ids.contactForm.hidden, false);
+  assert.equal(ids.alertSuccess.textContent, "");
+  populate(ids);
+  ids.linkAccount.checked = true;
+  await send();
+  assert.equal(requests[1].data.context, "fresh");
+  assert.ok(!("appleRefundConsent" in requests[1].data));
 });
 
 test("a new app selection drops consent and cannot reuse a different app’s handoff", async t => {

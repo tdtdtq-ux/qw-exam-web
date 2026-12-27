@@ -75,7 +75,7 @@ test("only explicitly released store IDs yield store links", () => {
 });
 
 test("every internal navigation, policy, script and anchor target exists", () => {
-  for (const path of [...pages.keys(), "contact/index.html", "terms/index.html", "privacy/index.html", "404.html"]) {
+  for (const path of [...pages.keys(), "refunds/index.html", "contact/index.html", "terms/index.html", "privacy/index.html", "404.html"]) {
     const html = pages.get(path) ?? read(path);
     for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const url = new URL(link, "https://qwapps.fyi/" + path);
@@ -321,4 +321,19 @@ test("sample navigation checks answers, resets the round and never submits data"
     assert.equal(check.disabled, true);
     assert.ok(questions[0].querySelectorAll("input").every(input => !input.checked && !input.disabled));
   }
+});
+
+test("App Store refund support explains who decides and preserves product-specific help", () => {
+  assert.ok(publicFiles().includes("refunds/index.html"));
+  assert.ok(publicFiles().includes("refunds/help.js"));
+  const policy = read("refunds/index.html");
+  assert.match(policy, /Apple decides whether to approve/);
+  assert.match(policy, /Sharing is optional/);
+  assert.match(policy, /https:\/\/reportaproblem\.apple\.com/);
+  assert.match(policy, /category=subscription/);
+  for (const app of existingApps) {
+    assert.ok(pages.get(app.appSlug + "/index.html").includes('/refunds/?app=' + app.appSlug));
+  }
+  assert.match(read("privacy/index.html"), /id="refund-data"/);
+  assert.doesNotMatch(read("terms/index.html"), /No Exam Pass Guarantee/);
 });

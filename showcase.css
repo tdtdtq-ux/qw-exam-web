@@ -84,6 +84,8 @@ footer p{margin-top:8px;font-size:14px;color:#fffd;max-width:940px;font-weight:4
 .action,.quiet{display:inline-flex;align-items:center;gap:1em;font-size:clamp(17px,1.36vw,23px);font-weight:750;letter-spacing:-.03em}
 .action{padding:.83em 1.55em;border-radius:99px;color:var(--link);background:white;transition:transform .16s,background .16s}
 .action:hover{background:var(--highlight)}
+.guarantee{font-size:15px;line-height:1.5;max-width:32em;margin-top:20px;order:4}
+.guarantee a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .availability{font-size:16px;font-weight:550;color:#fff}
 .device{position:relative;width:100%;max-width:725px;aspect-ratio:1.055;margin-left:3%;container-type:inline-size;isolation:isolate}
 .device:before{content:"";position:absolute;bottom:-1%;left:4%;right:4%;height:6%;background:radial-gradient(closest-side,#0007,transparent);filter:blur(5px)}
@@ -152,7 +154,9 @@ label:has(:disabled){cursor:default}
   .hero-body{min-height:475px}
   .copy h1{font-size:6.25vw}
   .lead{font-size:17px;max-width:95%}
-  .availability{font-size:14px}
+  .guarantee{font-size:15px;line-height:1.5;max-width:32em;margin-top:20px;order:4}
+.guarantee a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.availability{font-size:14px}
   .actions{gap:14px}
   .demo{grid-template-columns:45% 55%}
   .quiz{padding:6%}

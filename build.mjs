@@ -9,7 +9,7 @@ const source = existsSync(join(root, "public", "index.html")) ? join(root, "publ
 const output = join(root, "dist");
 const pages = [
   "_headers", "index.html", "404.html", "styles.css", "catalog.js", "home.js", "practice.js", "showcase.css", "products.json",
-  "contact/index.html", "contact/form.js", "privacy/index.html", "terms/index.html",
+  "refunds/index.html", "refunds/help.js", "contact/index.html", "contact/form.js", "privacy/index.html", "terms/index.html",
 ];
 
 // Profile photos and exam figures live in R2. Pages ships site artwork only.
@@ -52,7 +52,7 @@ function build() {
   for (const path of files) {
     if (path.endsWith(".css") || path.endsWith(".js")) {
       let content = read(path);
-      if (path === "contact/form.js") {
+      if (path === "contact/form.js" || path === "refunds/help.js") {
         content = content.replace('"../catalog.js"', '"../catalog.js?v=' + catalogVersion + '"');
       }
       if (path.endsWith(".css")) {

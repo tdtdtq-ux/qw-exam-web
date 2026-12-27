@@ -4,11 +4,15 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { productLinks } from "../catalog.js";
+import { renderPages } from "../landing.mjs";
+import { subjects } from "../subjects.mjs";
+import { startQuiz } from "../practice.js";
 import { publicFiles } from "../build.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const existingApps = JSON.parse(read("products.json")).apps;
-const homepage = read("index.html");
+const pages = renderPages(read("index.html"), existingApps);
+const homepage = pages.get("index.html");
 const contact = read("contact/index.html");
 
 test("the Pages build publishes only website resources and includes all required assets", () => {
@@ -18,7 +22,7 @@ test("the Pages build publishes only website resources and includes all required
     assert.doesNotMatch(file, /(^|\/)(?:\.|tests\/|README|build\.mjs)/i);
   }
   for (const file of ["_headers", "index.html", "404.html", "contact/index.html", "contact/form.js",
-    "privacy/index.html", "terms/index.html", "catalog.js", "home.js", "products.json", "styles.css"]) {
+    "privacy/index.html", "terms/index.html", "catalog.js", "home.js", "products.json", "styles.css", "practice.js", "showcase.css"]) {
     assert.ok(files.includes(file), file);
   }
 });
@@ -62,14 +66,15 @@ test("only explicitly released store IDs yield store links", () => {
 });
 
 test("every internal navigation, policy, script and anchor target exists", () => {
-  for (const path of ["index.html", "contact/index.html", "terms/index.html", "privacy/index.html", "404.html"]) {
-    const html = read(path);
+  for (const path of [...pages.keys(), "contact/index.html", "terms/index.html", "privacy/index.html", "404.html"]) {
+    const html = pages.get(path) ?? read(path);
     for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const url = new URL(link, "https://qwapps.fyi/" + path);
       if (url.protocol === "mailto:") {
         assert.equal(url.pathname, "support@qwapps.fyi");
       } else if (url.origin === "https://qwapps.fyi") {
-        const target = read(url.pathname.slice(1) + (url.pathname.endsWith("/") ? "index.html" : ""));
+        const file = url.pathname.slice(1) + (url.pathname.endsWith("/") ? "index.html" : "");
+        const target = pages.get(file) ?? read(file);
         if (url.hash) assert.ok(target.includes('id="' + url.hash.slice(1) + '"'), path + " missing " + link);
       } else {
         assert.equal(url.protocol, "https:");
@@ -225,53 +230,86 @@ test("non-production previews cannot send to production", async t => {
   assert.equal(requests.length, 0);
 });
 
-test("each product preview has independent answers, feedback and support links", async t => {
-  const previous = { document: globalThis.document, window: globalThis.window, fetch: globalThis.fetch };
-  t.after(() => {
-    for (const [name, value] of Object.entries(previous)) {
-      if (value === undefined) delete globalThis[name];
-      else globalThis[name] = value;
+test("each catalog app has a matching sample, support destination and artwork", () => {
+  for (const app of existingApps) {
+    const html = pages.get(app.appSlug + "/index.html");
+    assert.ok(homepage.includes('href="/' + app.appSlug + '/"'));
+    assert.ok(html.includes(app.displayName));
+    assert.ok(html.includes(app.sample.prompt));
+    assert.ok(html.includes(app.sample.url));
+    assert.ok(html.includes('href="/contact/?app=' + app.appSlug + '"'));
+    assert.equal((html.match(/class="item"/g) ?? []).length, 3);
+    assert.ok(html.includes('data-correct="' + app.sample.correct + '"'));
+    for (const choice of app.sample.choices) assert.ok(html.includes(choice));
+    for (const part of ["cover", "scene", "icon", "props"]) {
+      const path = "assets/" + app.appSlug + "-" + part + ".webp";
+      assert.ok(publicFiles().includes(path), path);
     }
+    assert.equal(html.includes("App coming soon"), productLinks(app).length === 1);
+    assert.equal(html.includes("apps.apple.com/app/id"), Boolean(app.iosAppStoreId));
+    assert.equal(html.includes("play.google.com/store/apps/details"), Boolean(app.androidPackage));
+  }
+});
+
+test("catalog input cannot overwrite other pages or inject markup and links", () => {
+  const app = existingApps[0];
+  const render = apps => renderPages(read("index.html"), apps);
+  for (const appSlug of ["../admin", "privacy", "contact", "assets", "terms"]) {
+    assert.throws(() => render([{ ...app, appSlug }]));
+  }
+  assert.throws(() => render([app, app]));
+  assert.throws(() => render([{ ...app, sample: { ...app.sample, url: "javascript:alert(1)" } }]));
+  const published = { ...app, iosAppStoreId: "12345678", displayName: "A <script>bad()</script>" };
+  const output = render([published]);
+  const detail = output.get(app.appSlug + "/index.html");
+  assert.doesNotMatch(detail, /<script>bad|App coming soon/);
+  assert.match(detail, /apps\.apple\.com\/app\/id12345678/);
+  assert.doesNotMatch(output.get("index.html"), /Coming soon/);
+});
+
+test("sample navigation checks answers, resets the round and never submits data", async t => {
+  const original = globalThis.fetch;
+  t.after(() => { globalThis.fetch = original; });
+  globalThis.fetch = () => assert.fail("Practice must stay in the browser");
+  const node = (children = {}) => Object.assign(new Element(), {
+    querySelector: key => children[key], querySelectorAll: key => children[key],
   });
-  class PreviewNode extends Element {
-    children = [];
-    append(...nodes) { this.children.push(...nodes); }
-    replaceChildren(...nodes) { this.children = nodes; }
-    querySelector(tag) { return this.children.find(child => child.tag === tag); }
+  for (const app of existingApps) {
+    const samples = [app.sample, ...subjects[app.appSlug].questions];
+    const questions = samples.map((sample, index) => {
+      const inputs = sample.choices.map((_,n) => ({ value: String(n), parentElement: node() }));
+      const children = { ".feedback": node({ strong: node() }), legend: node(), input: inputs };
+      const item = node(children);
+      item.dataset = { correct: String(sample.correct) };
+      item.hidden = index > 0;
+      children[".feedback"].hidden = true;
+      Object.defineProperty(children, "input:checked", { get: () => inputs.find(input => input.checked) });
+      return item;
+    });
+    const summary = node({ h2: node(), p: node() });
+    summary.hidden = true;
+    const check = node({ span: node() });
+    const root = node({ ".item": questions, ".progress i": samples.map(()=>({classList:{toggle(){}}})),
+      "#position":node(), ".check": check, "#summary": summary });
+    startQuiz(root);
+    for (const [i,item] of questions.entries()) {
+      assert.equal(item.hidden, false);
+      const choices = item.querySelectorAll("input");
+      const correct = choices[samples[i].correct];
+      const chosen = i === 0 ? choices[(samples[i].correct + 1) % choices.length] : correct;
+      chosen.checked = true;
+      root.events.change({ target: { type: "radio" } });
+      check.events.click();
+      assert.ok(correct.parentElement.classList.has("right"));
+      if (!i) assert.ok(chosen.parentElement.classList.has("wrong"));
+      assert.equal(item.querySelector(".feedback").hidden, false);
+      check.events.click();
+    }
+    assert.equal(summary.hidden, false);
+    assert.equal(summary.querySelector("h2").textContent, "2 out of 3 correct");
+    check.events.click();
+    assert.equal(summary.hidden, true);
+    assert.equal(check.disabled, true);
+    assert.ok(questions[0].querySelectorAll("input").every(input => !input.checked && !input.disabled));
   }
-  const nodes = Object.fromEntries(Array.from(homepage.matchAll(/\bid="([^"]+)"/g), ([, id]) => [id, new PreviewNode()]));
-  const requests = [];
-  globalThis.window = { location: { search: "?app=faa-107" } };
-  globalThis.document = {
-    createElement: tag => Object.assign(new PreviewNode(), { tag }),
-    getElementById: id => nodes[id],
-  };
-  globalThis.fetch = async target => { requests.push(target); return Response.json({ apps: existingApps }); };
-  await import("../home.js");
-  await new Promise(resolve => setImmediate(resolve));
-  const picker = nodes["sample-app"];
-  assert.equal(picker.value, "faa-107");
-  assert.equal(nodes.catalog.children.length, existingApps.length);
-  for (const app of existingApps.filter(item => item.sample)) {
-    picker.value = app.appSlug;
-    picker.events.change();
-    assert.equal(nodes.answer.hidden, true);
-    const [legend,...choices] = nodes["sample-choices"].children;
-    assert.equal(legend.textContent, app.sample.prompt);
-    assert.equal(choices.length, app.sample.choices.length);
-    assert.equal(nodes["sample-source"].href, app.sample.url);
-    const wrong = choices[(app.sample.correct + 1) % choices.length];
-    wrong.events.click();
-    assert.ok(wrong.classList.has("incorrect"));
-    assert.ok(choices[app.sample.correct].classList.has("correct"));
-    assert.equal(nodes.answer.hidden, false);
-    nodes.retry.onclick();
-    assert.equal(nodes.answer.hidden, true);
-    const fresh = nodes["sample-choices"].children.slice(1);
-    assert.ok(fresh[0].focused);
-    fresh[app.sample.correct].events.click();
-    assert.equal(nodes.result.textContent, "Correct.");
-    assert.equal(productLinks(app).at(-1)[1],"/contact/?app=" + app.appSlug);
-  }
-  assert.deepEqual(requests, ["/products.json"]);
 });

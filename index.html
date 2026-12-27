@@ -1,157 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QWApps | Mobile exam prep and practice tests</title>
-  <meta name="description" content="Prepare for your certification exam with short quizzes, missed-question review and timed practice tests. Try a sample question and contact QWApps support." />
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QWApps | Food safety and drone pilot exam prep</title>
+  <meta name="description" content="Try free ServSafe and FAA Part 107 practice questions. Explore exam prep apps for food safety professionals and remote pilots.">
+  <link rel="canonical" href="https://qwapps.fyi/">
+  <link rel="icon" href="/assets/book.svg">
+  <link rel="stylesheet" href="/showcase.css">
   <script type="module" src="/home.js"></script>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">QW</span>QWApps</a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#apps">Apps</a>
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-      </nav>
-      <a class="btn btn-primary" href="/contact/">Contact support</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">Mobile exam prep</span>
-          <h1>Make each practice session count.</h1>
-          <p class="lead">Start with a short quiz. See why you missed a question, revisit that topic, and try a timed test when you feel ready.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#apps">Explore the apps</a>
-            <a class="btn btn-outline" href="/contact/">Get help</a>
-          </div>
-          <p class="hero-note">Start as a guest. Use the same account to continue on another device.</p>
-        </div>
-
-        <div class="preview-card" id="preview" hidden>
-          <div class="preview-header">
-            <select id="sample-app" aria-label="Choose a practice exam"></select>
-            <span class="pill-green">Sample question</span>
-          </div>
-          <fieldset id="sample-choices"></fieldset>
-          <div aria-live="polite">
-            <div class="preview-explain" id="answer" hidden>
-              <strong id="result"></strong>
-              <span id="explanation"></span>
-              <a id="sample-source"></a>
-            </div>
-          </div>
-          <button class="retry" type="button" id="retry" hidden>Try again</button>
-        </div>
+<body class="directory">
+  <header><div class="bar wrap">
+    <a class="wordmark" href="/"><span class="book" aria-hidden="true"></span>QWApps</a>
+    <nav aria-label="Main">
+      <a href="#apps">Exam apps</a>
+      <a href="#features">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="support" href="/contact/">Support <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap">
+    <section id="apps">
+      <h1>What are you studying for<span>?</span></h1>
+      <p class="intro">Pick an exam to try a few questions and explore the app.</p>
+      <div class="covers"><!-- EXAM_CARDS --></div>
+      <div class="help"><strong>Need help finding your app?</strong><a href="/contact/">Contact support ↗</a></div>
+    </section>
+    <section class="faq" id="features">
+      <div><h2>How it works</h2><a href="#apps">Choose an exam ↑</a></div>
+      <div class="steps">
+        <p>Start with three free questions. Check each answer, read the explanation and follow the source if you want to dig deeper.</p>
+        <p>In the app, take a short quiz on a break or set aside time for an exam simulation. Open History to review your choices.</p>
       </div>
     </section>
-
-    <section id="apps" class="soft">
-      <div class="container">
-        <div class="section-head">
-          <h2>Exam prep apps</h2>
-          <p>Each app has its own question bank, study plan and subscription.</p>
-        </div>
-        <div id="catalog" class="app-list">
-          <p>For information about an app or its availability, <a href="/contact/">contact support</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-head">
-          <h2>From a daily goal to a timed test</h2>
-          <p>Practice at your own pace. Some features require a subscription.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <span class="step">01</span>
-            <h3>Plan your practice</h3>
-            <p>Choose an exam date, set your daily question goal and turn on optional study reminders.</p>
-          </div>
-          <div class="card">
-            <span class="step">02</span>
-            <h3>Learn from mistakes</h3>
-            <p>Read the explanation for each answer, bookmark questions and revisit topics where your accuracy is lowest.</p>
-          </div>
-          <div class="card">
-            <span class="step">03</span>
-            <h3>Check your pace</h3>
-            <p>Take a timed practice test and review your results by topic to decide what to work on next.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq" class="soft">
-      <div class="container">
-        <div class="section-head">
-          <h2>Frequently asked questions</h2>
-        </div>
-        <div class="faq-grid">
-          <div class="faq-item">
-            <h3>How can I keep studying on another device?</h3>
-            <p>Open Profile from the Home screen. If you started as a guest, link your progress to an account before switching devices. Sign in to that account in the same app. Use Profile → Devices to review active sessions.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How do I delete my account?</h3>
-            <p>Choose Delete Account in Profile, or in Settings if you are a guest. Deleting a shared account affects all QWApps exam apps using it. <a href="/privacy/#deletion">Read about deletion</a> or <a href="/contact/?category=data_deletion">get help with a request</a>.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How do I restore or cancel a subscription?</h3>
-            <p>Open Settings → Manage Subscription in your app to restore purchases. Manage renewal through <a href="https://apps.apple.com/account/subscriptions/">Apple</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play</a>. Deleting the app or account does not cancel billing.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How can I report a question error?</h3>
-            <p>Use the report control in the quiz so the team can identify the question. To request a reply, use <a href="/contact/?category=content">our feedback form</a> and include the question and topic.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <div class="about-box">
-          <div>
-            <h2>About QWApps</h2>
-            <p>QWApps is the mobile learning brand of Beijing qingwen Technology Co., Ltd. (北京青文科技有限公司). We develop independent study tools for people preparing for certification exams.</p>
-            <p>For account, billing or content questions, <a href="/contact/">send a support request</a>.</p>
-          </div>
-          <ul class="contact-list">
-            <li>
-              <strong>Support email</strong>
-              <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>
-            </li>
-            <li>
-              <strong>Registered address</strong>
-              <span>Room A912-155, Floor 8, Building A, No. 9 Shangdi 3rd Street, Haidian District, Beijing 100000, China</span>
-            </li>
-          </ul>
-        </div>
+    <section class="faq" id="faq">
+      <div><h2>Common questions</h2><a href="/contact/">Ask us a question ↗</a></div>
+      <div>
+        <details><summary>Can I practice before I download?</summary><p>Yes. Choose your exam above, then select Try a quiz. The sample round runs in your browser without an account. It doesn’t save your score.</p></details>
+        <details><summary>Can I switch devices?</summary><p>If you started as a guest, link your account in Profile before switching. Then sign in to the same app on the new device. You can manage signed-in devices in Profile.</p></details>
+        <details><summary>Does one subscription cover both apps?</summary><p>Subscriptions are specific to each app. Restore a purchase in Settings under Manage Subscription. To cancel a renewal, use your <a href="https://apps.apple.com/account/subscriptions">Apple subscription settings</a> or <a href="https://play.google.com/store/account/subscriptions">Google Play</a>.</p></details>
+        <details><summary>How do I delete my account?</summary><p>Choose Delete Account in Profile or, for a guest, in Settings. Deleting a shared account affects all linked QWApps exam apps. <a href="/privacy/#deletion">Read about deletion</a> or <a href="/contact/?category=data_deletion">contact support</a>.</p></details>
+        <details id="about"><summary>Who makes QWApps?</summary><p>Beijing qingwen Technology Co., Ltd. (北京青文科技有限公司) develops independent study tools for certification exams. Our registered address is Room A912-155, Floor 8, Building A, No. 9 Shangdi 3rd Street, Haidian District, Beijing 100000, China.</p></details>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>© 2026 Beijing qingwen Technology Co., Ltd. (QWApps). All rights reserved.</div>
-      <div class="footer-links">
-        <a href="/contact/">Support</a>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>
-      </div>
+  <footer><div class="wrap">
+    <div class="footlinks"><a class="wordmark" href="/"><span class="book" aria-hidden="true"></span>QWApps</a>
+      <a href="/contact/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>
     </div>
-  </footer>
+    <p>© 2026 Beijing qingwen Technology Co., Ltd. (QWApps)</p>
+  </div></footer>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { renderPages } from "./landing.mjs";
 import { readFileSync, writeFileSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -27,6 +28,13 @@ export function publicFiles(site = source) {
   return files;
 }
 
+// Cloudflare and returning browsers can cache a previous script for hours.
+// A content-based URL changes only when an asset or its imports change.
+export function versionAssets(html, versions) {
+  return html.replace(/((?:src|href)="\/)([^"?#]+)(")/g, (match, prefix, path, end) =>
+    versions.has(path) ? prefix + path + "?v=" + versions.get(path) + end : match);
+}
+
 function build() {
   const read = path => {
     const file = join(source, path);
@@ -35,6 +43,26 @@ function build() {
   };
   const views = renderPages(read("index.html"), JSON.parse(read("products.json")).apps);
   const files = new Set([...publicFiles(), ...views.keys()]);
+  const versions = new Map();
+  const hash = content => createHash("sha256").update(content).digest("hex").slice(0, 12);
+  for (const path of files) {
+    if (path.startsWith("assets/")) versions.set(path, hash(readFileSync(join(source, path))));
+  }
+  const catalogVersion = hash(read("catalog.js"));
+  for (const path of files) {
+    if (path.endsWith(".css") || path.endsWith(".js")) {
+      let content = read(path);
+      if (path === "contact/form.js") {
+        content = content.replace('"../catalog.js"', '"../catalog.js?v=' + catalogVersion + '"');
+      }
+      if (path.endsWith(".css")) {
+        content = content.replace(/url\(["']?\/(assets\/[^)"']+)["']?\)/g, (match, asset) =>
+          versions.has(asset) ? 'url("/' + asset + '?v=' + versions.get(asset) + '")' : match);
+      }
+      views.set(path, content);
+      versions.set(path, hash(content));
+    }
+  }
   mkdirSync(output, { recursive: true });
   if (!lstatSync(output).isDirectory()) throw new Error("Expected a local dist directory");
   // Refuse stale files and symlinks so reusing a local build directory cannot
@@ -48,7 +76,9 @@ function build() {
     const file = join(source, path);
     const target = join(output, path);
     mkdirSync(dirname(target), { recursive: true });
-    if (views.has(path)) {
+    if (path.endsWith(".html")) {
+      writeFileSync(target, versionAssets(views.get(path) ?? read(path), versions));
+    } else if (views.has(path)) {
       writeFileSync(target, views.get(path));
     } else {
       if (!lstatSync(file).isFile()) throw new Error("Missing public file: " + path);

@@ -7,7 +7,7 @@ import { productLinks } from "../catalog.js";
 import { renderPages } from "../landing.mjs";
 import { subjects } from "../subjects.mjs";
 import { startQuiz } from "../practice.js";
-import { publicFiles } from "../build.mjs";
+import { publicFiles, versionAssets } from "../build.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const existingApps = JSON.parse(read("products.json")).apps;
@@ -25,6 +25,15 @@ test("the Pages build publishes only website resources and includes all required
     "privacy/index.html", "terms/index.html", "catalog.js", "home.js", "products.json", "styles.css", "practice.js", "showcase.css"]) {
     assert.ok(files.includes(file), file);
   }
+});
+
+test("new script versions bypass stale browser caches without changing product links", () => {
+  const versions = new Map([["home.js", "site2"], ["showcase.css", "design2"]]);
+  const html = versionAssets(homepage, versions);
+  assert.ok(html.includes('src="/home.js?v=site2"'));
+  assert.ok(html.includes('href="/showcase.css?v=design2"'));
+  for (const app of existingApps) assert.ok(html.includes('href="/' + app.appSlug + '/"'));
+  assert.equal(versionAssets(html, versions), html);
 });
 
 test("the build keeps website artwork separate from exam figures and private photos", t => {

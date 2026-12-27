@@ -81,6 +81,7 @@ test("every internal navigation, policy, script and anchor target exists", () =>
   }
   const headers = read("_headers");
   assert.match(headers, /frame-ancestors 'none'/);
+  assert.match(headers, /^  Strict-Transport-Security: max-age=2592000$/m);
   assert.match(headers, /connect-src 'self' https:\/\/api\.qwapps\.fyi/);
   assert.match(contact, /<form[^>]*method="post"/);
   assert.match(contact, /name="referrer" content="no-referrer"/);

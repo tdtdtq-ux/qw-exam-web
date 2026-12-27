@@ -23,7 +23,7 @@ test("the Pages build publishes only website resources and includes all required
   }
 });
 
-test("the build includes published product illustrations and skips unrelated files and draft products", t => {
+test("the build keeps website artwork separate from exam figures and private photos", t => {
   const prefix = join(tmpdir(), "qw-web-test-");
   const dir = mkdtempSync(prefix);
   t.after(() => {
@@ -31,11 +31,9 @@ test("the build includes published product illustrations and skips unrelated fil
     rmSync(dir, { recursive: true, force: true });
   });
   writeFileSync(join(dir, "products.json"), JSON.stringify({ apps: [{ appSlug: "demo-a" }] }));
-  const wanted = ["assets/hero.webp", "questions/demo-a/unit/figure-v1.webp", "questions/demo-a/a.2.png",
-    "questions/demo-a/Unit2/topic/graph_2.jpeg", "questions/demo-a/x.jpg"];
+  const wanted = ["assets/hero.webp", "assets/about/logo.png"];
   const excluded = ["assets/.hidden/image.png", "assets/notes.txt", "questions/demo-b/private.png",
-    "questions/demo-a/icons.svg", "questions/demo-a/Bad.JPG", "questions/demo-a/.draft/q.png",
-    "questions/demo-a/note.txt", "questions/demo-a/bad file.png", "questions/unscoped.png"];
+    "questions/demo-a/unit/figure-v1.webp", "questions/demo-a/x.jpg", "avatars/private.jpg"];
   for (const path of [...wanted, ...excluded]) {
     const file = join(dir, path);
     mkdirSync(dirname(file), { recursive: true });

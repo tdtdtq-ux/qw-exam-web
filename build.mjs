@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,27 +10,16 @@ const pages = [
   "contact/index.html", "contact/form.js", "privacy/index.html", "terms/index.html",
 ];
 
-const questionPath = /^questions\/([a-z0-9][a-z0-9-]{0,63})\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.(?:png|jpe?g|webp)$/;
-
+// Profile photos and exam figures live in R2. Pages ships site artwork only.
 export function publicFiles(site = source) {
   const files = [...pages];
-  const products = JSON.parse(readFileSync(join(site, "products.json"), "utf8"));
-  const apps = new Set(products.apps.map(app => app.appSlug));
-  for (const folder of ["assets", "questions"]) {
-    const dir = join(site, folder);
-    if (!existsSync(dir)) continue;
-    if (!lstatSync(dir).isDirectory()) throw new Error("Expected a local directory: " + folder);
-    for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
-      if (!entry.isFile()) continue;
-      const path = relative(site, join(entry.parentPath, entry.name)).replaceAll("\\", "/");
-      if (folder === "questions") {
-        const match = questionPath.exec(path);
-        if (match && path.length < 512 && apps.has(match[1])) files.push(path);
-      } else if (/\.(png|jpe?g|webp|avif|gif|svg)$/i.test(entry.name) &&
-          !path.split("/").some(segment => segment.startsWith("."))) {
-        files.push(path);
-      }
-    }
+  const dir = join(site, "assets");
+  if (!existsSync(dir)) return files;
+  if (!lstatSync(dir).isDirectory()) throw new Error("Expected a local assets directory");
+  for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !/\.(png|jpe?g|webp|avif|gif|svg)$/i.test(entry.name)) continue;
+    const path = relative(site, join(entry.parentPath, entry.name)).replaceAll("\\", "/");
+    if (!path.split("/").some(segment => segment.startsWith("."))) files.push(path);
   }
   return files;
 }

@@ -24,7 +24,7 @@
   <main class="container">
     <article class="legal-wrap">
       <h1>Privacy Policy</h1>
-      <p class="legal-meta">Effective December 26, 2026 · Beijing qingwen Technology Co., Ltd. (QWApps)</p>
+      <p class="legal-meta">Effective December 27, 2026 · Beijing qingwen Technology Co., Ltd. (QWApps)</p>
 
       <p>This policy explains how Beijing qingwen Technology Co., Ltd. (“QWApps,” “we,” “us”) handles information in our exam preparation apps and on <a href="/">qwapps.fyi</a>. You may practice as a guest, <a href="#controls">manage your preferences</a> or <a href="#deletion">delete your account</a>.</p>
 
@@ -32,7 +32,7 @@
       <p>When you start as a guest, the app creates a guest identifier and an installation record so you can resume practice. Guest progress is associated with that account. A new installation or a different sign-in may open a different account.</p>
       <ul>
         <li>If you register or sign in, we process your account identifier, email address, password hash where applicable, and linked provider identifiers. If you choose Sign in with Apple, your address may be a private relay address. We retain Apple authorization information to support account management and revocation.</li>
-        <li>Your display name and profile photo are optional. If you choose a photo, the app uploads the selected, resized image to display on your profile.</li>
+        <li>Your display name and profile photo are optional. If you add a photo, the app resizes the selected image on your device and sends it directly to Cloudflare R2. We use short-lived, private links to display it across the apps that share your account. You can replace or remove it from your profile.</li>
         <li>We use your practice answers, quiz history, bookmarks, scores, exam date, study goals and preferences to provide practice, show progress and sync data across devices.</li>
         <li>We process account, device and session identifiers, app and operating system versions, device model, IP address, user agent and activity timestamps to secure your account and manage sign-ins.</li>
       </ul>
@@ -53,7 +53,7 @@
         <li>Apple handles Sign in with Apple, App Store purchases and Apple push notification delivery. Google handles Google Play purchases and Android notification delivery. When we route notifications through Expo, Expo processes the push token and notification content.</li>
         <li>Adapty helps us verify and manage subscriptions. Its SDK may process the account ID, installation and device identifiers, store transactions, app opens, interactions with subscription screens and technical diagnostics. We configure the SDK to disable advertising ID collection, IP address collection and Adapty Attribution. On iOS, the SDK may still send an Apple Ads attribution token to Adapty.</li>
         <li>We use Resend for account verification, password resets and subscription transfer codes. Where enabled, Resend also delivers internal notices identifying support requests by ticket reference, category and app. Our support team uses email to respond to your chosen reply address.</li>
-        <li>Cloudflare and our cloud hosting providers handle web requests, application traffic, hosting, database storage and backups. Processing may take place outside your country, including in the United States.</li>
+        <li>Cloudflare stores and delivers profile photos and exam illustrations. Cloudflare and our cloud hosting providers handle web requests, application traffic, hosting, database storage and backups. Processing may take place outside your country, including in the United States.</li>
       </ul>
       <p>We may also disclose information where required by law or to protect the safety of our users.</p>
 
@@ -62,7 +62,7 @@
       <p>The app keeps local preferences, recent practice data and changes awaiting synchronization on your device. Native sign-in credentials use platform-protected storage. Use the app’s sign-out option before handing a shared device to another person.</p>
 
       <h2 id="deletion">6. Retention and account deletion</h2>
-      <p>We keep account and study information while your account is active. Deleting a registered account affects all QWApps exam apps that share it.</p>
+      <p>We keep account and study information while your account is active. When you replace or remove your photo or delete your account, we unlink the old photo and queue it for deletion from storage. Previously issued photo links expire within ten minutes. Deleting a registered account affects all QWApps exam apps that share it.</p>
       <ul>
         <li>For a registered account, open <strong>Profile → Delete Account</strong>. For a guest account, open <strong>Settings → Delete Account</strong>. Confirm the request in the app.</li>
         <li>If you cannot access the app, <a href="/contact/?category=data_deletion">submit a deletion request</a> or email <a href="mailto:support@qwapps.fyi">support@qwapps.fyi</a>. We need to verify your identity before acting on a request submitted outside the app. We complete verified requests within 30 days. Do not send passwords or verification codes.</li>

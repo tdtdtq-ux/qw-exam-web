@@ -35,7 +35,7 @@ export function versionAssets(html, versions) {
     versions.has(path) ? prefix + path + "?v=" + versions.get(path) + end : match);
 }
 
-function build() {
+export function build() {
   const read = path => {
     const file = join(source, path);
     if (!lstatSync(file).isFile()) throw new Error("Expected a local file " + path);
@@ -86,6 +86,7 @@ function build() {
     }
   }
   console.log(`Prepared ${files.size} public files in dist/`);
+  return files;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) build();

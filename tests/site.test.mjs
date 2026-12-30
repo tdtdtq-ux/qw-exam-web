@@ -284,7 +284,7 @@ test("failed or malformed responses preserve messages without faking a ticket", 
   populate(ids);
   for (let i = 0; i < 3; i++) {
     await send();
-    assert.equal(requests[i].url, "http://127.0.0.1:8080/v1/public/contact");
+    assert.equal(requests[i].url, "http://127.0.0.1:4312/v1/public/contact");
     assert.equal(ids.submitBtn.disabled, false);
     assert.equal(ids.contactForm.resetCount, undefined);
     assert.equal(ids.alertSuccess.classList.has("visible"), false);
@@ -292,7 +292,18 @@ test("failed or malformed responses preserve messages without faking a ticket", 
   }
 });
 
-test("non-production previews cannot send to production", async t => {
+test("local previews announce real submissions and never relay a linked account", async t => {
+  const { ids, requests, send } = await openForm(t, linked.replace("https://qwapps.fyi", "http://localhost:4312"));
+  assert.match(ids.submitBtn.textContent, /live support request/);
+  assert.equal(ids.contextBanner.hidden, true);
+  populate(ids);
+  ids.linkAccount.checked = true;
+  await send();
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].data.context, undefined);
+});
+
+test("untrusted previews cannot send to production", async t => {
   const { ids, requests, send } = await openForm(t, "https://preview.invalid/contact/?app=app-a#context=proof");
   populate(ids);
   await send();

@@ -17,6 +17,9 @@ const success = byId("alertSuccess");
 // Consume only routing hints and a short-lived app handoff. In particular,
 // legacy URLs cannot set a reply email, account, device, subscription or API.
 const url = new URL(window.location.href);
+const official = url.origin === "https://qwapps.fyi" || url.origin === "https://www.qwapps.fyi";
+const preview = url.origin === "http://127.0.0.1:4312" || url.origin === "http://localhost:4312";
+const sendLabel = preview ? "Send live support request" : "Send support request";
 const slug = url.searchParams.get("app") || url.searchParams.get("app_name");
 const requestedApp = isAppSlug(slug) ? slug : "";
 const topic = url.searchParams.get("category");
@@ -25,7 +28,7 @@ let generation = 0;
 
 function consumeLink(link) {
   const fragment = new URLSearchParams(link.hash.slice(1));
-  context = requestedApp && fragment.get("context");
+  context = official && requestedApp && fragment.get("context");
   subject.value = (fragment.get("subject") || link.searchParams.get("subject") || "")
     .replace(/[\r\n\0]+/g, " ").slice(0, 160);
   app.value = requestedApp;
@@ -41,11 +44,11 @@ function consumeLink(link) {
 }
 
 function supportEndpoint() {
-  if (url.origin === "https://qwapps.fyi" || url.origin === "https://www.qwapps.fyi") {
+  if (official) {
     return "https://api.qwapps.fyi/v1/public/contact";
   }
-  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
-    return "http://" + url.hostname + ":8080/v1/public/contact";
+  if (preview) {
+    return url.origin + "/v1/public/contact";
   }
   return null;
 }
@@ -89,7 +92,7 @@ window.addEventListener("hashchange", () => {
   }
   form.hidden = false;
   submit.disabled = !endpoint;
-  submit.textContent = "Send support request";
+  submit.textContent = sendLabel;
   consumeLink(new URL(window.location.href));
   if (!endpoint) showError("This preview cannot send requests. Please email support@qwapps.fyi.");
 });
@@ -105,6 +108,7 @@ loadProducts().then(products => {
 });
 
 const endpoint = supportEndpoint();
+submit.textContent = sendLabel;
 if (endpoint) submit.disabled = false;
 else showError("This preview cannot send requests. Please email support@qwapps.fyi.");
 
@@ -148,7 +152,7 @@ form.addEventListener("submit", async event => {
       method: "POST",
       credentials: "omit",
       redirect: "error",
-      referrerPolicy: "no-referrer",
+      referrerPolicy: endpoint.startsWith(url.origin + "/") ? "same-origin" : "no-referrer",
       signal: controller.signal,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -194,7 +198,7 @@ form.addEventListener("submit", async event => {
     clearTimeout(timeout);
     if (submittedGeneration === generation) {
       submit.disabled = false;
-      submit.textContent = "Send support request";
+      submit.textContent = sendLabel;
     }
   }
 });

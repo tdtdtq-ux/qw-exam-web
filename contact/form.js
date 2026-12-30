@@ -65,6 +65,8 @@ function showError(text, invalidField) {
 }
 
 function refreshOptions() {
+  const steps = byId("refundSteps");
+  if (steps) steps.href = app.value ? "/refunds/?app=" + encodeURIComponent(app.value) : "/refunds/";
   byId("deletionHint").hidden = category.value !== "data_deletion";
   const canLink = Boolean(context && app.value === requestedApp);
   byId("contextBanner").hidden = !canLink;

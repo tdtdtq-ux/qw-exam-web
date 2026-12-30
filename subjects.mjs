@@ -10,7 +10,7 @@ export const subjects = {
     category: "Food safety",
     tagline: "Short quizzes and timed practice",
     headline: ["Ten questions.", "One break."],
-    lead: "Studying for the ServSafe® exam? Take a 10‑question quiz on your iPhone, then go back over the ones you missed.",
+    lead: "Studying for the ServSafe® exam? Take a 10‑question quiz on your phone, then go back over the ones you missed.",
     scene: "Think like a chef.",
     alt: "A chef checks a food thermometer beside a roast chicken.",
     modes: ["Quick quizzes", "Missed questions", "Exam simulation"],

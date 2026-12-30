@@ -400,6 +400,10 @@ test("App Store refund support explains who decides and preserves product-specif
   assert.ok(publicFiles().includes("refunds/help.js"));
   const policy = read("refunds/index.html");
   assert.match(policy, /Apple decides whether to approve/);
+  assert.match(policy, /support\.google\.com\/googleplay\/workflow\/9813244/);
+  assert.match(policy, /play\.google\.com\/store\/account\/subscriptions/);
+  assert.match(policy, /Refunds and renewals are separate/);
+  assert.doesNotMatch(pages.get("servsafe/index.html"), /your iPhone|Apple makes the final decision/);
   assert.match(policy, /optionally allow/);
   assert.match(policy, /Contact Us/);
   assert.doesNotMatch(policy, /Pass Guarantee &amp; refunds in the app/);

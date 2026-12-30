@@ -121,7 +121,7 @@ function productPage(app, apps) {
           ${app.sample ? `<a class="${available ? "quiet" : "action"}" href="#question">Try a quiz ${arrow}</a>` : ""}
           ${available ? "" : '<span class="availability">App coming soon</span>'}
         </div>
-        <p class="guarantee"><a href="/refunds/?app=${app.appSlug}">Pass Guarantee ↗</a> · Didn’t pass? We’ll support a full refund request. Apple makes the final decision.</p>
+        <p class="guarantee"><a href="/refunds/?app=${app.appSlug}">Pass Guarantee ↗</a> · Didn’t pass? We’ll help you request a full refund from your store.</p>
       </div>
       ${subject ? device(app) : ""}
     </div>
@@ -132,7 +132,7 @@ function productPage(app, apps) {
     <section class="faq wrap" id="faq"><div><h2>Before you start.</h2><a href="${ask}">Contact support ↗</a></div>
       <div>${faq([...(subject?.tips ?? []),
         ["Do I need an account?", "You can try the sample questions here without signing in. Your answers stay in this tab. In the app, you can start as a guest."],
-        ["What if I don’t pass?", "We’ll support a full refund request. No score report required. Apple decides refunds for App Store purchases.", "Pass Guarantee", "/refunds/?app=" + app.appSlug],
+        ["What if I don’t pass?", "We’ll help you request a full refund. We don’t ask for a score report. Apple or Google reviews your request under the store’s refund policy.", "Pass Guarantee", "/refunds/?app=" + app.appSlug],
         ["Is this an official exam?", app.disclaimer || "No. QWApps is an independent study tool."],
         ["Where can I get the app?", available ? "Use the store link at the top of this page. Some features require a subscription." : "This app is in development. We’ll add the store link here when it’s available."],
       ])}</div>
